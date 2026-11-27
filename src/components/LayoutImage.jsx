@@ -19,9 +19,11 @@ export default function LayoutImage({ layout, alt }) {
     />
   )
 
+  const wrapCls = layout.id === 'stage-05-L4' ? 'w-full' : 'mx-auto w-full max-w-[1400px]'
+
   if (!layout.hotspots.length || !originals.length) {
     return (
-      <div className="mx-auto w-full max-w-[1400px]">
+      <div className={wrapCls}>
         <button type="button" onClick={() => openViewer([layout.image], 0)} aria-label={`Xem toàn màn hình: ${alt}`} className="block w-full cursor-zoom-in">
           {img}
         </button>
@@ -30,7 +32,7 @@ export default function LayoutImage({ layout, alt }) {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[1400px]">
+    <div className={`relative ${wrapCls}`}>
       {img}
       {layout.hotspots.map((h, i) => (
         <button

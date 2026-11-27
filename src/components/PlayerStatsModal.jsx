@@ -29,7 +29,7 @@ export default function PlayerStatsModal() {
 
         <p className="pr-10 font-display text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ffd21f]">Player Stats • Patch Notes 2024–2026</p>
         <div className="mt-3 flex items-center gap-4">
-          <img src={assets.hero.avatar} alt="Chân dung Trần Vĩnh Tiến" width="88" height="88" loading="lazy" decoding="async" className="h-20 w-20 rounded-xl border-2 border-[#ffd21f] object-cover object-top sm:h-24 sm:w-24" />
+          <img src={assets.hero.avatar} alt="Chân dung Trần Vĩnh Tiến" width="88" height="88" loading="lazy" decoding="async" className="h-20 w-20 rounded-xl border-2 border-white/85 object-cover object-top sm:h-24 sm:w-24" />
           <div>
             <h2 className="font-display text-2xl font-bold uppercase leading-none sm:text-3xl">{profile.name}</h2>
             <p className="mt-1 font-display text-sm uppercase tracking-widest text-sky-200">{profile.role} · LV.2</p>

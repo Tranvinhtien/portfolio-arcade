@@ -53,9 +53,9 @@ export default function HrQuickView() {
       <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent-ink)]">HR Quick View</p>
-            <h2 className="font-display text-2xl font-bold uppercase sm:text-4xl">Trần Vĩnh Tiến — Graphic Designer</h2>
-            <p className="mt-1 text-sm text-[var(--ink-soft)]">Xem nhanh {totalCount} ấn phẩm &amp; video theo nhóm dự án. Bấm vào từng thẻ để xem toàn màn hình.</p>
+            <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-ink)]">HR Quick View</p>
+            <h2 className="mt-2 font-display text-2xl font-bold uppercase leading-snug sm:text-4xl">Trần Vĩnh Tiến — Graphic Designer</h2>
+            <p className="mt-1.5 text-sm font-semibold text-[var(--ink-soft)]">Xem nhanh {totalCount} ấn phẩm &amp; video theo nhóm dự án. Bấm vào từng thẻ để xem toàn màn hình.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => copy(contact.email)} className={`${chip(false)} inline-flex items-center gap-1.5`}><MailIcon className="h-3.5 w-3.5" /> {contact.email}</button>

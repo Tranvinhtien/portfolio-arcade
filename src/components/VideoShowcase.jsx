@@ -16,7 +16,7 @@ export default function VideoShowcase() {
         <h2 className="mt-3 font-display text-2xl font-bold uppercase leading-tight sm:text-4xl">
           Motion &amp; Product Videos
         </h2>
-        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[var(--ink-soft)] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-[var(--ink-soft)] sm:text-base">
           Các video sản phẩm và thương mại được phân theo từng thương hiệu. Bấm vào từng thẻ để phát toàn màn hình.
         </p>
       </header>

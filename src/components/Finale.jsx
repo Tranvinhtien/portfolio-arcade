@@ -144,7 +144,7 @@ export default function Finale() {
       </div>
 
       <ul className="mx-auto mt-12 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
-        <li><CopyBtn icon={<PhoneIcon className="h-5 w-5" />} label="Số điện thoại" value={contact.phone} onCopy={copy} /></li>
+        <li><CopyBtn icon={<PhoneIcon className="h-5 w-5" />} label="Số điện thoại / Zalo" value={contact.phone} onCopy={copy} /></li>
         <li><CopyBtn icon={<MailIcon className="h-5 w-5" />} label="Email" value={contact.email} onCopy={copy} /></li>
         <li><CopyBtn icon={<FacebookIcon className="h-5 w-5" />} label="Facebook" value={contact.facebook} onCopy={copy} /></li>
         <li><CopyBtn icon={<MapPinIcon className="h-5 w-5" />} label="Khu vực" value={contact.area} onCopy={copy} /></li>

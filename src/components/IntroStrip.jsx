@@ -16,12 +16,12 @@ export default function IntroStrip() {
           height="420"
           loading="lazy"
           decoding="async"
-          className="mx-auto aspect-square w-44 rounded-[28%] border-2 border-[#ffd21f] object-cover object-top shadow-[0_0_30px_rgba(255,210,31,.35)] md:w-full"
+          className="mx-auto aspect-square w-44 rounded-[28%] border-2 border-white/85 object-cover object-top shadow-[0_0_24px_rgba(147,197,253,.35)] md:w-full"
         />
         <div>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-[#ffd21f]">Giới thiệu</p>
+          <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-[#ffd21f]">Giới thiệu</p>
           <h2 className="mt-1 font-display text-3xl font-bold uppercase leading-tight sm:text-4xl">{profile.name}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">{profile.intro}</p>
+          <p className="mt-3 text-sm font-medium leading-relaxed text-[var(--ink-soft)] sm:text-base">{profile.intro}</p>
         </div>
       </div>
 
