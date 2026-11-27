@@ -1,0 +1,52 @@
+import { useUi } from '../context/UiContext'
+
+const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')
+
+/** Một ảnh dàn layout (liền mạch kiểu Behance) + hotspot mở file gốc. */
+export default function LayoutImage({ layout, alt }) {
+  const { openViewer } = useUi()
+  const originals = layout.originals.map((o) => o.src)
+  const img = (
+    <img
+      src={layout.image}
+      alt={alt}
+      width={layout.width}
+      height={layout.height}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      className="block h-auto w-full"
+    />
+  )
+
+  if (!layout.hotspots.length || !originals.length) {
+    return (
+      <div className="mx-auto w-full max-w-[1400px]">
+        <button type="button" onClick={() => openViewer([layout.image], 0)} aria-label={`Xem toàn màn hình: ${alt}`} className="block w-full cursor-zoom-in">
+          {img}
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative mx-auto w-full max-w-[1400px]">
+      {img}
+      {layout.hotspots.map((h, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => openViewer(originals, h.original)}
+          aria-label={`Xem file gốc${h.label ? `: ${h.label}` : ''}`}
+          style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%`, transform: h.rotate ? `rotate(${h.rotate}deg)` : undefined }}
+          className={`group absolute cursor-zoom-in rounded-md outline-none transition focus-visible:border-[#ffd21f] hover:bg-[#ffd21f]/10 hover:shadow-[0_0_26px_rgba(255,210,31,.6)] ${debug ? 'border-2 border-red-500 bg-red-500/10' : 'border-2 border-transparent hover:border-[#ffd21f] [@media(hover:none)]:border-[#ffd21f]/35'}`}
+        >
+          {debug && <span className="absolute left-0 top-0 bg-red-600 px-1 text-[10px] font-bold text-white">{i}→{h.original}</span>}
+          <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/80 px-2.5 py-1 font-display text-[10px] font-semibold text-[#ffd21f] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:text-xs">
+            Xem file gốc ⤢
+          </span>
+        </button>
+      ))}
+    </div>
+  )
+}

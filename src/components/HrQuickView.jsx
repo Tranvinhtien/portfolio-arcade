@@ -1,0 +1,144 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { assets, contact, stages, thumbOf, videoGroups } from '../data/portfolioData'
+import { useUi } from '../context/UiContext'
+import { MailIcon, PhoneIcon, PlayIcon } from './Icons'
+
+export default function HrQuickView() {
+  const { hr, setHr, bg, openViewer, viewer, copy, play } = useUi()
+  const [group, setGroup] = useState('all')
+  const box = useRef(null)
+
+  // Chỉ cuộn lên đầu khi vừa mở HR Quick View (không cuộn lại khi đóng/mở ảnh viewer)
+  useEffect(() => {
+    if (hr) box.current?.scrollTo({ top: 0 })
+  }, [hr])
+
+  useEffect(() => {
+    if (!hr) return
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !viewer) { setHr(false); play('close') }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [hr, viewer, setHr, play])
+
+  const lists = useMemo(
+    () =>
+      stages.map((s) => ({
+        stage: s,
+        items: s.layouts.flatMap((l) => (l.originals.length ? l.originals.map((o) => o.src) : [l.image])),
+      })),
+    [],
+  )
+  const allVideos = useMemo(() => videoGroups.flatMap((g) => g.items.map((v) => v.src)), [])
+  const visible = group === 'all' ? lists : group === 'videos' ? [] : lists.filter((x) => x.stage.slug === group)
+  const showVideos = group === 'all' || group === 'videos'
+  const flat = visible.flatMap((x) => x.items)
+  const totalCount = flat.length + (showVideos ? allVideos.length : 0)
+
+  if (!hr) return null
+  const tone = bg === 'white' ? 'light' : 'dark'
+  const chip = (on) =>
+    `rounded-full border px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-wide transition sm:text-xs ${on ? 'border-[#ffd21f] bg-[#ffd21f] text-[#0a2a6e]' : 'border-[var(--line)] text-[var(--ink)] hover:bg-[var(--ink)]/10'}`
+
+  return (
+    <div
+      ref={box}
+      data-tone={tone}
+      role="dialog"
+      aria-label="HR Quick View"
+      className="fixed inset-0 z-40 overflow-y-auto bg-cover bg-center pt-28 text-[var(--ink)] md:pt-24"
+      style={{ backgroundImage: `url(${bg === 'white' ? assets.backgrounds.white : assets.backgrounds.blue})` }}
+    >
+      <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-[var(--accent-ink)]">HR Quick View</p>
+            <h2 className="font-display text-2xl font-bold uppercase sm:text-4xl">Trần Vĩnh Tiến — Graphic Designer</h2>
+            <p className="mt-1 text-sm text-[var(--ink-soft)]">Xem nhanh {totalCount} ấn phẩm &amp; video theo nhóm dự án. Bấm vào từng thẻ để xem toàn màn hình.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => copy(contact.email)} className={`${chip(false)} inline-flex items-center gap-1.5`}><MailIcon className="h-3.5 w-3.5" /> {contact.email}</button>
+            <button type="button" onClick={() => copy(contact.phone)} className={`${chip(false)} inline-flex items-center gap-1.5`}><PhoneIcon className="h-3.5 w-3.5" /> {contact.phone}</button>
+            <button type="button" onClick={() => { setHr(false); play('close') }} className="rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-[#0a2a6e]">✕ Thoát</button>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Lọc theo nhóm dự án">
+          <button type="button" role="tab" aria-selected={group === 'all'} className={chip(group === 'all')} onClick={() => { setGroup('all'); play('swap') }}>Tất cả</button>
+          {stages.map((s) => (
+            <button key={s.slug} type="button" role="tab" aria-selected={group === s.slug} className={chip(group === s.slug)} onClick={() => { setGroup(s.slug); play('swap') }}>
+              {s.number} · {s.short}
+            </button>
+          ))}
+          <button type="button" role="tab" aria-selected={group === 'videos'} className={`${chip(group === 'videos')} inline-flex items-center gap-1.5`} onClick={() => { setGroup('videos'); play('swap') }}>
+            <PlayIcon className="h-3 w-3" /> Video
+          </button>
+        </div>
+
+        {visible.map(({ stage, items }) => (
+          <section key={stage.slug} className="mt-10">
+            <div className="mb-4 flex items-baseline justify-between border-b border-[var(--line)] pb-2">
+              <h3 className="font-display text-sm font-bold uppercase tracking-widest sm:text-base">
+                Stage {stage.number} — {stage.title}
+              </h3>
+              <span className="font-display text-xs uppercase tracking-wider text-[var(--ink-soft)]">
+                {items.length} ấn phẩm
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+              {items.map((src) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => openViewer(flat, flat.indexOf(src))}
+                  className={`group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border p-2 transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
+                >
+                  <img
+                    src={thumbOf(src)}
+                    alt={`Ấn phẩm — ${stage.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+
+        {showVideos &&
+          videoGroups.map((vg) => (
+            <section key={vg.id} className="mt-10">
+              <div className="mb-4 flex items-baseline justify-between border-b border-[var(--line)] pb-2">
+                <h3 className="font-display text-sm font-bold uppercase tracking-widest sm:text-base">
+                  Video — {vg.brand}
+                </h3>
+                <span className="font-display text-xs uppercase tracking-wider text-[var(--ink-soft)]">
+                  {vg.items.length} video
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                {vg.items.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => openViewer(allVideos, allVideos.indexOf(v.src))}
+                    className={`group overflow-hidden rounded-xl border text-left transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
+                  >
+                    <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-black">
+                      <img src={v.poster} alt={v.title} loading="lazy" decoding="async" className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]" />
+                      <span className="absolute grid h-10 w-10 place-items-center rounded-full border-2 border-[#ffd21f] bg-[#041a56]/85 text-[#ffd21f] shadow-[0_0_14px_rgba(255,210,31,.6)]">
+                        <PlayIcon className="h-4 w-4 translate-x-0.5" />
+                      </span>
+                    </div>
+                    <p className="truncate px-2.5 py-2 font-display text-[11px] font-semibold uppercase tracking-wide">{v.title}</p>
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
+      </div>
+    </div>
+  )
+}

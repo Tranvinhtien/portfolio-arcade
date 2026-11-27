@@ -1,0 +1,71 @@
+import { videoGroups } from '../data/portfolioData'
+import { useUi } from '../context/UiContext'
+import { PlayIcon } from './Icons'
+
+export default function VideoShowcase() {
+  const { openViewer, bg } = useUi()
+  const allSrcs = videoGroups.flatMap((g) => g.items.map((v) => v.src))
+  const isBlue = bg === 'blue'
+
+  return (
+    <section id="videos" className="scroll-mt-16 pb-20 pt-10 text-[var(--ink)] sm:pb-28 sm:pt-16" aria-label="Video Showcase">
+      <header className={`mx-auto max-w-[1100px] px-6 pb-8 ${isBlue ? '[text-shadow:0_1px_10px_rgba(4,26,86,.35)]' : ''}`}>
+        <p className="inline-block rounded bg-[#ffd21f] px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[0.25em] text-[#0a2a6e]">
+          Video Showcase
+        </p>
+        <h2 className="mt-3 font-display text-2xl font-bold uppercase leading-tight sm:text-4xl">
+          Motion &amp; Product Videos
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-[var(--ink-soft)] sm:text-base">
+          Các video sản phẩm và thương mại được phân theo từng thương hiệu. Bấm vào từng thẻ để phát toàn màn hình.
+        </p>
+      </header>
+
+      <div className="mx-auto max-w-[1200px] space-y-12 px-6">
+        {videoGroups.map((group) => (
+          <div key={group.id}>
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--line)] pb-2">
+              <div className="flex items-baseline gap-3">
+                <h3 className="font-display text-lg font-bold uppercase tracking-wider sm:text-xl">{group.brand}</h3>
+                <span className="text-xs text-[var(--ink-soft)] sm:text-sm">{group.subtitle}</span>
+              </div>
+              <span className="font-display text-xs uppercase tracking-wider text-[var(--accent-ink)]">
+                {group.items.length} video
+              </span>
+            </div>
+
+            <div className={`grid gap-4 ${group.id === 'vin' ? 'max-w-xl grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}>
+              {group.items.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => openViewer(allSrcs, allSrcs.indexOf(v.src))}
+                  className={`group overflow-hidden rounded-xl border text-left transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_24px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/70'}`}
+                >
+                  <div className={`relative w-full overflow-hidden bg-black ${group.id === 'vin' ? 'aspect-video' : 'aspect-[9/16]'}`}>
+                    <img
+                      src={v.poster}
+                      alt={v.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/5">
+                      <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-[#ffd21f] bg-[#041a56]/85 text-[#ffd21f] shadow-[0_0_18px_rgba(255,210,31,.6)] transition group-hover:scale-110">
+                        <PlayIcon className="h-5 w-5 translate-x-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                  <div className="px-3 py-2.5">
+                    <p className="truncate font-display text-xs font-semibold uppercase tracking-wide">{v.title}</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--ink-soft)]">{group.brand} · MP4</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
