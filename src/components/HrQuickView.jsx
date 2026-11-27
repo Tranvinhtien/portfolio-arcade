@@ -39,7 +39,7 @@ export default function HrQuickView() {
   if (!hr) return null
   const tone = bg === 'white' ? 'light' : 'dark'
   const chip = (on) =>
-    `rounded-full border px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-wide transition sm:text-xs ${on ? 'border-[#ffd21f] bg-[#ffd21f] text-[#0a2a6e]' : 'border-[var(--line)] text-[var(--ink)] hover:bg-[var(--ink)]/10'}`
+    `shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 font-display text-[11px] font-semibold uppercase tracking-wide transition sm:text-xs ${on ? 'border-[#ffd21f] bg-[#ffd21f] text-[#0a2a6e]' : 'border-[var(--line)] text-[var(--ink)] hover:bg-[var(--ink)]/10'}`
 
   return (
     <div
@@ -47,10 +47,10 @@ export default function HrQuickView() {
       data-tone={tone}
       role="dialog"
       aria-label="HR Quick View"
-      className="fixed inset-0 z-40 overflow-y-auto bg-cover bg-center pt-28 text-[var(--ink)] md:pt-24"
+      className="fixed inset-0 z-40 overflow-y-auto bg-cover bg-center pt-24 text-[var(--ink)] md:pt-24"
       style={{ backgroundImage: `url(${bg === 'white' ? assets.backgrounds.white : assets.backgrounds.blue})` }}
     >
-      <div className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8">
+      <div className="mx-auto max-w-[1400px] px-3.5 pb-16 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-ink)]">HR Quick View</p>
@@ -64,7 +64,7 @@ export default function HrQuickView() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Lọc theo nhóm dự án">
+        <div className="no-scrollbar -mx-3.5 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0" role="tablist" aria-label="Lọc theo nhóm dự án">
           <button type="button" role="tab" aria-selected={group === 'all'} className={chip(group === 'all')} onClick={() => { setGroup('all'); play('swap') }}>Tất cả</button>
           {stages.map((s) => (
             <button key={s.slug} type="button" role="tab" aria-selected={group === s.slug} className={chip(group === s.slug)} onClick={() => { setGroup(s.slug); play('swap') }}>

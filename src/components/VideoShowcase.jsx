@@ -8,12 +8,12 @@ export default function VideoShowcase() {
   const isBlue = bg === 'blue'
 
   return (
-    <section id="videos" className="scroll-mt-16 pb-20 pt-10 text-[var(--ink)] sm:pb-28 sm:pt-16" aria-label="Video Showcase">
-      <header className={`mx-auto max-w-[1100px] px-6 pb-8 ${isBlue ? '[text-shadow:0_1px_10px_rgba(4,26,86,.35)]' : ''}`}>
+    <section id="videos" className="scroll-mt-16 pb-16 pt-8 text-[var(--ink)] sm:pb-28 sm:pt-16" aria-label="Video Showcase">
+      <header className={`mx-auto max-w-[1100px] px-4 pb-6 sm:px-6 sm:pb-8 ${isBlue ? '[text-shadow:0_1px_10px_rgba(4,26,86,.35)]' : ''}`}>
         <p className="inline-block rounded bg-[#ffd21f] px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-[0.25em] text-[#0a2a6e]">
           Video Showcase
         </p>
-        <h2 className="mt-3 font-display text-2xl font-bold uppercase leading-tight sm:text-4xl">
+        <h2 className="mt-2.5 font-display text-xl font-bold uppercase leading-tight sm:mt-3 sm:text-4xl">
           Motion &amp; Product Videos
         </h2>
         <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-[var(--ink-soft)] sm:text-base">
@@ -21,7 +21,7 @@ export default function VideoShowcase() {
         </p>
       </header>
 
-      <div className="mx-auto max-w-[1200px] space-y-12 px-6">
+      <div className="mx-auto max-w-[1200px] space-y-10 px-4 sm:space-y-12 sm:px-6">
         {videoGroups.map((group) => (
           <div key={group.id}>
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--line)] pb-2">

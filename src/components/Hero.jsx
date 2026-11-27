@@ -35,7 +35,7 @@ export default function Hero() {
   const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')
 
   return (
-    <div className="relative pt-24 md:pt-16">
+    <div className="relative pt-20 sm:pt-16">
       <div className="relative mx-auto w-full max-w-[1100px] select-none">
         <img
           src={assets.hero.cover}

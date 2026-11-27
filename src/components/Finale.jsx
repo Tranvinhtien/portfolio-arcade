@@ -92,14 +92,14 @@ function PrivateFeedbackForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Tên hoặc Công ty (không bắt buộc)"
-              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none"
+              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
             />
             <input
               type="text"
               value={replyTo}
               onChange={(e) => setReplyTo(e.target.value)}
               placeholder="Email / SĐT liên hệ lại (không bắt buộc)"
-              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none"
+              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
             />
           </div>
           <textarea
@@ -108,7 +108,7 @@ function PrivateFeedbackForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Nhập nhận xét, góp ý hoặc lời mời hợp tác của bạn..."
-            className="w-full resize-y rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none"
+            className="w-full resize-y rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
           />
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <p className="text-[11px] text-sky-200/80">Thông tin được gửi trực tiếp về email cá nhân, không hiển thị công khai.</p>
@@ -133,7 +133,7 @@ function PrivateFeedbackForm() {
 export default function Finale() {
   const { copy, scrollTop, play } = useUi()
   return (
-    <div className="mx-auto max-w-4xl px-5 pb-24 pt-28 text-center text-[var(--ink)] sm:px-8 sm:pt-36">
+    <div className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center text-[var(--ink)] sm:px-8 sm:pb-24 sm:pt-32">
       <p className="font-display text-xs font-semibold uppercase tracking-[0.4em] text-sky-200">Stage Clear</p>
       <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-wide sm:text-7xl">
         Thanks <span className="text-[#ffd21f]">for</span> Watching
