@@ -4,7 +4,7 @@ import { useUi } from '../context/UiContext'
 import { MailIcon, PhoneIcon, PlayIcon } from './Icons'
 
 export default function HrQuickView() {
-  const { hr, setHr, bg, openViewer, viewer, copy, play } = useUi()
+  const { hr, setHr, bg, openViewer, openBrochure, viewer, brochure, copy, play } = useUi()
   const [group, setGroup] = useState('all')
   const box = useRef(null)
 
@@ -16,11 +16,11 @@ export default function HrQuickView() {
   useEffect(() => {
     if (!hr) return
     const onKey = (e) => {
-      if (e.key === 'Escape' && !viewer) { setHr(false); play('close') }
+      if (e.key === 'Escape' && !viewer && !brochure) { setHr(false); play('close') }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [hr, viewer, setHr, play])
+  }, [hr, viewer, brochure, setHr, play])
 
   const lists = useMemo(
     () =>
@@ -87,22 +87,35 @@ export default function HrQuickView() {
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-              {items.map((src) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => openViewer(flat, flat.indexOf(src))}
-                  className={`group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border p-2 transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
-                >
-                  <img
-                    src={thumbOf(src)}
-                    alt={`Ấn phẩm — ${stage.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-              ))}
+              {items.map((src) => {
+                const brochureId =
+                  src.includes('stage-03/01-01') || src.includes('stage-03/01-02')
+                    ? 'atropine'
+                    : src.includes('stage-03/01-03') || src.includes('stage-03/01-04')
+                      ? 'orthok'
+                      : null
+                return (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => (brochureId ? openBrochure(brochureId) : openViewer(flat, flat.indexOf(src)))}
+                    className={`group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border p-2 transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
+                  >
+                    <img
+                      src={thumbOf(src)}
+                      alt={`Ấn phẩm — ${stage.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
+                    />
+                    {brochureId && (
+                      <span className="absolute right-2 top-2 rounded-full bg-[#ffd21f] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-[#0a2a6e] shadow">
+                        3D
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
             </div>
           </section>
         ))}

@@ -19,6 +19,7 @@ export function UiProvider({ children }) {
   const [hr, setHr] = useState(false)
   const [statsOpen, setStatsOpen] = useState(false)
   const [viewer, setViewer] = useState(null) // { items: string[], index }
+  const [brochure, setBrochure] = useState(null) // 'atropine' | 'orthok' | null
   const [toast, setToast] = useState(null)
   const [active, setActive] = useState('start')
   const [pct, setPct] = useState(0)
@@ -80,6 +81,14 @@ export function UiProvider({ children }) {
     [play],
   )
 
+  const openBrochure = useCallback(
+    (id) => {
+      setBrochure(id)
+      play('open')
+    },
+    [play],
+  )
+
   // Theo dõi cuộn: % tiến độ, section đang xem, tone cho HUD
   useEffect(() => {
     let raf = 0
@@ -120,17 +129,18 @@ export function UiProvider({ children }) {
 
   // Khóa cuộn nền khi có lớp phủ
   useEffect(() => {
-    document.body.style.overflow = hr || viewer || statsOpen ? 'hidden' : ''
-  }, [hr, viewer, statsOpen])
+    document.body.style.overflow = hr || viewer || statsOpen || brochure ? 'hidden' : ''
+  }, [hr, viewer, statsOpen, brochure])
 
   const value = useMemo(
     () => ({
       bg, setBg, sfx, setSfx, hr, setHr, statsOpen, setStatsOpen, viewer, setViewer, openViewer,
+      brochure, setBrochure, openBrochure,
       toast, setToast, showToast, copy, play, goTo, scrollTop, active, pct,
       showcaseTone: bg === 'white' ? 'light' : 'dark',
       hudTone: hr ? (bg === 'white' ? 'light' : 'dark') : hudTone === 'showcase' ? (bg === 'white' ? 'light' : 'dark') : 'dark',
     }),
-    [bg, sfx, hr, statsOpen, viewer, toast, active, pct, hudTone, openViewer, showToast, copy, play, goTo, scrollTop],
+    [bg, sfx, hr, statsOpen, viewer, brochure, toast, active, pct, hudTone, openViewer, openBrochure, showToast, copy, play, goTo, scrollTop],
   )
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

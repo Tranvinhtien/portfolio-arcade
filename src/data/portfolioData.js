@@ -226,11 +226,11 @@ export const stages = [
         width: 2400,
         height: 1350,
         hotspots: [
-          { x: 47, y: 19, w: 15, h: 33, original: 0 },
-          { x: 58, y: 52, w: 33, h: 43, original: 0 },
-          { x: 66, y: 4.5, w: 31, h: 41.5, original: 1 },
-          { x: 6, y: 31, w: 36, h: 30, original: 2 },
-          { x: 6, y: 65, w: 44, h: 30, original: 3 }
+          { x: 47, y: 19, w: 15, h: 33, original: 0, brochure: "atropine", label: "Brochure Atropine 3D" },
+          { x: 58, y: 52, w: 33, h: 43, original: 0, brochure: "atropine", label: "Brochure Atropine 3D" },
+          { x: 66, y: 4.5, w: 31, h: 41.5, original: 1, brochure: "atropine", label: "Brochure Atropine 3D" },
+          { x: 6, y: 31, w: 36, h: 30, original: 2, brochure: "orthok", label: "Brochure Ortho-K 3D" },
+          { x: 6, y: 65, w: 44, h: 30, original: 3, brochure: "orthok", label: "Brochure Ortho-K 3D" }
         ],
         originals: [
           { src: "/assets/originals/stage-03/01-01.webp", width: 2000, height: 1318 },
@@ -491,6 +491,27 @@ export const videoGroups = [
   },
 ]
 
+export const brochures = {
+  atropine: {
+    id: 'atropine',
+    short: 'Atropine',
+    title: 'Brochure Atropine — Gấp đôi (4 trang)',
+    type: 'bifold',
+    aspect: 2000 / 1318,
+    outside: '/assets/originals/stage-03/01-02.webp',
+    inside: '/assets/originals/stage-03/01-01.webp',
+  },
+  orthok: {
+    id: 'orthok',
+    short: 'Ortho-K',
+    title: 'Brochure Ortho-K — Gấp 4 zic-zac (8 trang)',
+    type: 'accordion4',
+    aspect: 2000 / 656,
+    outside: '/assets/originals/stage-03/01-03.webp',
+    inside: '/assets/originals/stage-03/01-04.webp',
+  },
+}
+
 export const thumbOf = (src) => src.replace('/assets/', '/assets/thumbs/')
 
-export default { profile, contact, tools, assets, heroHotspots, stages, videoGroups }
+export default { profile, contact, tools, assets, heroHotspots, stages, videoGroups, brochures }

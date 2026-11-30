@@ -4,7 +4,7 @@ const debug = typeof window !== 'undefined' && new URLSearchParams(window.locati
 
 /** Một ảnh dàn layout (liền mạch kiểu Behance) + hotspot mở file gốc. */
 export default function LayoutImage({ layout, alt }) {
-  const { openViewer } = useUi()
+  const { openViewer, openBrochure } = useUi()
   const originals = layout.originals.map((o) => o.src)
   const img = (
     <img
@@ -38,14 +38,14 @@ export default function LayoutImage({ layout, alt }) {
         <button
           key={i}
           type="button"
-          onClick={() => openViewer(originals, h.original)}
-          aria-label={`Xem file gốc${h.label ? `: ${h.label}` : ''}`}
+          onClick={() => (h.brochure ? openBrochure(h.brochure) : openViewer(originals, h.original))}
+          aria-label={h.brochure ? `Mở Brochure 3D: ${h.label}` : `Xem file gốc${h.label ? `: ${h.label}` : ''}`}
           style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%`, height: `${h.h}%`, transform: h.rotate ? `rotate(${h.rotate}deg)` : undefined }}
           className={`group absolute cursor-zoom-in rounded-md outline-none transition focus-visible:border-[#ffd21f] hover:bg-[#ffd21f]/10 hover:shadow-[0_0_26px_rgba(255,210,31,.6)] ${debug ? 'border-2 border-red-500 bg-red-500/10' : 'border-2 border-transparent hover:border-[#ffd21f] [@media(hover:none)]:border-[#ffd21f]/35'}`}
         >
           {debug && <span className="absolute left-0 top-0 bg-red-600 px-1 text-[10px] font-bold text-white">{i}→{h.original}</span>}
           <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/80 px-2.5 py-1 font-display text-[10px] font-semibold text-[#ffd21f] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:text-xs">
-            Xem file gốc ⤢
+            {h.brochure ? 'Mở Brochure 3D ⤢' : 'Xem file gốc ⤢'}
           </span>
         </button>
       ))}

@@ -9,6 +9,7 @@ import VideoShowcase from './components/VideoShowcase'
 import Finale from './components/Finale'
 import PlayerStatsModal from './components/PlayerStatsModal'
 import FullscreenViewer from './components/FullscreenViewer'
+import BrochureViewer from './components/BrochureViewer'
 import HrQuickView from './components/HrQuickView'
 import Toast from './components/Toast'
 
@@ -51,6 +52,7 @@ function Page() {
       <HrQuickView />
       <PlayerStatsModal />
       <FullscreenViewer />
+      <BrochureViewer />
       <Toast />
     </>
   )
