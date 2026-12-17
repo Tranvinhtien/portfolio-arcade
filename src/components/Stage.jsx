@@ -1,13 +1,28 @@
+import { motion } from 'motion/react'
 import LayoutImage from './LayoutImage'
 import { useUi } from '../context/UiContext'
 
+const ease = [0.22, 1, 0.36, 1]
+
 function Header({ stage, isBlue }) {
   return (
-    <header className={`mx-auto max-w-[1100px] px-4 pb-6 pt-8 text-[var(--ink)] sm:px-6 sm:pb-10 sm:pt-16 ${isBlue ? '[text-shadow:0_1px_10px_rgba(4,26,86,.35)]' : ''}`}>
+    <motion.header
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, ease }}
+      className={`mx-auto max-w-[1100px] px-4 pb-6 pt-8 text-[var(--ink)] sm:px-6 sm:pb-10 sm:pt-16 ${isBlue ? '[text-shadow:0_1px_10px_rgba(4,26,86,.35)]' : ''}`}
+    >
       <div className="flex items-end gap-3 sm:gap-6">
-        <span className={`font-display text-6xl font-bold leading-[0.82] sm:text-9xl ${isBlue ? 'text-[#ffd21f]' : 'stage-num-outline'}`}>
+        <motion.span
+          initial={{ opacity: 0, x: -16, scale: 0.92 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ type: 'spring', stiffness: 200, damping: 22 }}
+          className={`font-display text-6xl font-bold leading-[0.82] sm:text-9xl ${isBlue ? 'text-[#ffd21f]' : 'stage-num-outline'}`}
+        >
           {stage.number}
-        </span>
+        </motion.span>
         <div className="pb-0.5 sm:pb-1">
           <p className="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--ink-soft)] sm:text-xs sm:tracking-[0.3em]">Stage {stage.number} / 05</p>
           <h2 className="mt-1 font-display text-xl font-bold uppercase leading-tight sm:text-4xl">{stage.title}</h2>
@@ -35,17 +50,23 @@ function Header({ stage, isBlue }) {
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   )
 }
 
 function BonusHeader({ bonus }) {
   return (
-    <div className="mx-auto max-w-[1100px] px-4 pb-4 pt-12 text-[var(--ink)] sm:px-6 sm:pt-20">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5, ease }}
+      className="mx-auto max-w-[1100px] px-4 pb-4 pt-12 text-[var(--ink)] sm:px-6 sm:pt-20"
+    >
       <p className="inline-block rounded bg-[#ffd21f] px-2 py-0.5 font-display text-xs font-bold uppercase tracking-[0.25em] text-[#0a2a6e]">{bonus.label}</p>
       <h3 className="mt-2.5 font-display text-xl font-bold uppercase sm:mt-3 sm:text-3xl">{bonus.title}</h3>
       <p className="mt-1 text-sm font-semibold text-[var(--ink-soft)]">{bonus.note}</p>
-    </div>
+    </motion.div>
   )
 }
 

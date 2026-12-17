@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { assets, stages } from './data/portfolioData'
 import { UiProvider, useUi } from './context/UiContext'
 import Hud from './components/Hud'
@@ -70,8 +71,10 @@ function Page() {
 
 export default function App() {
   return (
-    <UiProvider>
-      <Page />
-    </UiProvider>
+    <MotionConfig reducedMotion="user">
+      <UiProvider>
+        <Page />
+      </UiProvider>
+    </MotionConfig>
   )
 }

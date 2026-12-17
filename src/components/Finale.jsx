@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { contact } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 import { ArrowUpIcon, CheckIcon, ExternalIcon, FacebookIcon, LockIcon, MailIcon, MapPinIcon, PhoneIcon, SendIcon } from './Icons'
@@ -6,10 +7,13 @@ import { GlassButton } from '@/components/liquid-glass/glass-button'
 
 function CopyBtn({ icon, label, value, onCopy }) {
   return (
-    <button
+    <motion.button
       type="button"
+      whileHover={{ y: -2, scale: 1.015 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
       onClick={() => onCopy(value)}
-      className="group flex w-full items-center gap-3.5 rounded-xl border-2 border-white/30 bg-white/10 px-4 py-3 text-left transition hover:border-[#ffd21f] hover:bg-white/20 active:translate-y-px"
+      className="group flex w-full cursor-pointer items-center gap-3.5 rounded-xl border-2 border-white/30 bg-white/10 px-4 py-3 text-left transition-colors hover:border-[#ffd21f] hover:bg-white/20"
     >
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#ffd21f] text-[#0a2a6e] shadow-sm">{icon}</span>
       <span className="min-w-0">
@@ -17,7 +21,7 @@ function CopyBtn({ icon, label, value, onCopy }) {
         <span className="block truncate font-display text-sm font-semibold sm:text-base">{value}</span>
       </span>
       <span className="ml-auto font-display text-[10px] uppercase tracking-wider text-[#ffd21f] opacity-0 transition group-hover:opacity-100">Copy</span>
-    </button>
+    </motion.button>
   )
 }
 
@@ -135,14 +139,27 @@ export default function Finale() {
   const { copy, scrollTop, play } = useUi()
   return (
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-16 text-center text-[var(--ink)] sm:px-8 sm:pb-24 sm:pt-32">
-      <p className="font-display text-xs font-semibold uppercase tracking-[0.4em] text-sky-200">Stage Clear</p>
-      <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-wide sm:text-7xl">
-        Thanks <span className="text-[#ffd21f]">for</span> Watching
-      </h2>
-      <div className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-[#ffd21f] bg-[#041a56]/70 px-5 py-2 shadow-[0_0_24px_rgba(255,210,31,.45)]">
-        <span className="font-display text-2xl font-bold text-[#ffd21f]">100%</span>
-        <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] sm:text-sm">All Stages Cleared</span>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.4em] text-sky-200">Stage Clear</p>
+        <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-wide sm:text-7xl">
+          Thanks <span className="text-[#ffd21f]">for</span> Watching
+        </h2>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ type: 'spring', stiffness: 280, damping: 18, delay: 0.12 }}
+          className="mt-6 inline-flex items-center gap-3 rounded-full border-2 border-[#ffd21f] bg-[#041a56]/70 px-5 py-2 shadow-[0_0_24px_rgba(255,210,31,.45)]"
+        >
+          <span className="font-display text-2xl font-bold text-[#ffd21f]">100%</span>
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] sm:text-sm">All Stages Cleared</span>
+        </motion.div>
+      </motion.div>
 
       <ul className="mx-auto mt-12 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
         <li><CopyBtn icon={<PhoneIcon className="h-5 w-5" />} label="Số điện thoại / Zalo" value={contact.phone} onCopy={copy} /></li>

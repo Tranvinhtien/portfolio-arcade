@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { assets, heroHotspots } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 
@@ -61,10 +63,20 @@ function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', isLogo =
 export default function Hero() {
   const { setStatsOpen, setHr, goTo, play } = useUi()
   const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')
+  const wrapRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [0, 48])
+  const opacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.92, 0.72])
 
   return (
-    <div className="relative pt-20 sm:pt-16">
-      <div className="relative mx-auto w-full max-w-[1100px] select-none">
+    <div ref={wrapRef} className="relative pt-20 sm:pt-16">
+      <motion.div
+        initial={{ opacity: 0, y: 22, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 170, damping: 24, mass: 0.9 }}
+        style={{ y, opacity }}
+        className="relative mx-auto w-full max-w-[1100px] select-none will-change-transform"
+      >
         <img
           src={assets.hero.cover}
           alt="Portfolio 2024–2026 — Trần Vĩnh Tiến, Graphic Design (máy Arcade)"
@@ -100,7 +112,7 @@ export default function Hero() {
           debug={debug}
           onClick={() => { play('open'); setHr(true) }}
         />
-      </div>
+      </motion.div>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { contact, assets, profile } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 import { MailIcon, PhoneIcon } from './Icons'
@@ -13,18 +14,30 @@ export default function PlayerStatsModal() {
     return () => window.removeEventListener('keydown', onKey)
   }, [statsOpen, setStatsOpen, play])
 
-  if (!statsOpen) return null
   const close = () => { play('close'); setStatsOpen(false) }
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-3 sm:p-6" onClick={close}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Player Stats — Patch Notes 2024–2026"
-        onClick={(e) => e.stopPropagation()}
-        className="pop-in relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-2 border-[#ffd21f]/70 bg-[#06226b]/95 p-5 text-white shadow-[0_0_50px_rgba(255,210,31,.25)] sm:p-7"
-      >
+    <AnimatePresence>
+      {statsOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6"
+          onClick={close}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Player Stats — Patch Notes 2024–2026"
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-2 border-[#ffd21f]/70 bg-[#06226b]/95 p-5 text-white shadow-[0_0_50px_rgba(255,210,31,.25)] sm:p-7"
+          >
         <button type="button" onClick={close} aria-label="Đóng" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-white/30 text-lg hover:bg-white/15">✕</button>
 
         <p className="pr-10 font-display text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ffd21f]">Player Stats • Patch Notes 2024–2026</p>
@@ -66,7 +79,9 @@ export default function PlayerStatsModal() {
             Vào Stage 01 →
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

@@ -1,6 +1,16 @@
+import { motion } from 'motion/react'
 import { videoGroups } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 import { PlayIcon } from './Icons'
+
+const gridVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+}
+const cardVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.96 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 240, damping: 22 } },
+}
 
 export default function VideoShowcase() {
   const { openViewer, bg } = useUi()
@@ -34,13 +44,23 @@ export default function VideoShowcase() {
               </span>
             </div>
 
-            <div className={`grid gap-4 ${group.id === 'vin' ? 'max-w-xl grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}>
+            <motion.div
+              variants={gridVariants}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.15 }}
+              className={`grid gap-4 ${group.id === 'vin' ? 'max-w-xl grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'}`}
+            >
               {group.items.map((v) => (
-                <button
+                <motion.button
                   key={v.id}
+                  variants={cardVariants}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                   type="button"
                   onClick={() => openViewer(allSrcs, allSrcs.indexOf(v.src))}
-                  className={`group overflow-hidden rounded-xl border text-left transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_24px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/70'}`}
+                  className={`group cursor-pointer overflow-hidden rounded-xl border text-left transition-shadow hover:border-[#ffd21f] hover:shadow-[0_0_24px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/70'}`}
                 >
                   <div className={`relative w-full overflow-hidden bg-black ${group.id === 'vin' ? 'aspect-video' : 'aspect-[9/16]'}`}>
                     <img
@@ -60,9 +80,9 @@ export default function VideoShowcase() {
                     <p className="truncate font-display text-xs font-semibold uppercase tracking-wide">{v.title}</p>
                     <p className="mt-0.5 text-[11px] text-[var(--ink-soft)]">{group.brand} · MP4</p>
                   </div>
-                </button>
+                </motion.button>
               ))}
-            </div>
+            </motion.div>
           </div>
         ))}
       </div>

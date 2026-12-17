@@ -1,9 +1,12 @@
+import { motion, useScroll, useSpring } from 'motion/react'
 import { useUi } from '../context/UiContext'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '@/components/liquid-glass/glass-button-group'
 
 export default function Hud() {
   const { bg, setBg, sfx, setSfx, hr, setHr, active, pct, goTo, scrollTop, play, hudTone } = useUi()
+  const { scrollYProgress } = useScroll()
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
 
   const label = hr
     ? 'HR QUICK VIEW'
@@ -42,7 +45,10 @@ export default function Hud() {
             <span className="tabular-nums">{hr ? '—' : `${pct}%`}</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full border border-[var(--line)] bg-[var(--ink)]/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Tiến độ cuộn">
-            <div className="h-full rounded-full bg-gradient-to-r from-[#ffd21f] to-[#34d1ff] transition-[width] duration-200 ease-out" style={{ width: `${hr ? 100 : pct}%` }} />
+            <motion.div
+              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#ffd21f] to-[#34d1ff]"
+              style={{ scaleX: hr ? 1 : smoothProgress }}
+            />
           </div>
         </div>
 
