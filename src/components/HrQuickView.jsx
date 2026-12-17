@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { assets, contact, stages, thumbOf, videoGroups } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 import { MailIcon, PhoneIcon, PlayIcon } from './Icons'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 
 export default function HrQuickView() {
   const { hr, setHr, bg, openViewer, openBrochure, viewer, brochure, copy, play } = useUi()
@@ -57,23 +59,47 @@ export default function HrQuickView() {
             <h2 className="mt-2 font-display text-2xl font-bold uppercase leading-snug sm:text-4xl">Trần Vĩnh Tiến — Graphic Designer</h2>
             <p className="mt-1.5 text-sm font-semibold text-[var(--ink-soft)]">Xem nhanh {totalCount} ấn phẩm &amp; video theo nhóm dự án. Bấm vào từng thẻ để xem toàn màn hình.</p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => copy(contact.email)} className={`${chip(false)} inline-flex items-center gap-1.5`}><MailIcon className="h-3.5 w-3.5" /> {contact.email}</button>
-            <button type="button" onClick={() => copy(contact.phone)} className={`${chip(false)} inline-flex items-center gap-1.5`}><PhoneIcon className="h-3.5 w-3.5" /> {contact.phone}</button>
-            <button type="button" onClick={() => { setHr(false); play('close') }} className="rounded-full bg-[#ffd21f] px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-[#0a2a6e]">✕ Thoát</button>
+          <div className="flex flex-wrap items-center gap-2">
+            <GlassButton
+              size="sm"
+              material={bg === 'white' ? 'tinted' : 'clear'}
+              onClick={() => copy(contact.email)}
+              icon={<MailIcon className="h-3.5 w-3.5" />}
+              iconPosition="start"
+              className={`font-display text-[11px] font-semibold uppercase ${bg === 'white' ? 'bg-white text-[#07225c] shadow-sm' : 'text-white'}`}
+            >
+              {contact.email}
+            </GlassButton>
+            <GlassButton
+              size="sm"
+              material={bg === 'white' ? 'tinted' : 'clear'}
+              onClick={() => copy(contact.phone)}
+              icon={<PhoneIcon className="h-3.5 w-3.5" />}
+              iconPosition="start"
+              className={`font-display text-[11px] font-semibold uppercase ${bg === 'white' ? 'bg-white text-[#07225c] shadow-sm' : 'text-white'}`}
+            >
+              {contact.phone}
+            </GlassButton>
+            <GlassButton size="sm" material="tinted" onClick={() => { setHr(false); play('close') }} className="bg-[#ffd21f] font-display text-[11px] font-bold uppercase tracking-wide text-[#0a2a6e]">
+              ✕ Thoát
+            </GlassButton>
           </div>
         </div>
 
-        <div className="no-scrollbar -mx-3.5 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:px-0" role="tablist" aria-label="Lọc theo nhóm dự án">
-          <button type="button" role="tab" aria-selected={group === 'all'} className={chip(group === 'all')} onClick={() => { setGroup('all'); play('swap') }}>Tất cả</button>
-          {stages.map((s) => (
-            <button key={s.slug} type="button" role="tab" aria-selected={group === s.slug} className={chip(group === s.slug)} onClick={() => { setGroup(s.slug); play('swap') }}>
-              {s.number} · {s.short}
-            </button>
-          ))}
-          <button type="button" role="tab" aria-selected={group === 'videos'} className={`${chip(group === 'videos')} inline-flex items-center gap-1.5`} onClick={() => { setGroup('videos'); play('swap') }}>
-            <PlayIcon className="h-3 w-3" /> Video
-          </button>
+        <div className="no-scrollbar -mx-3.5 mt-5 overflow-x-auto px-3.5 pb-1 sm:mx-0 sm:mt-6 sm:px-0">
+          <GlassTabs
+            aria-label="Lọc theo nhóm dự án"
+            size="md"
+            value={group}
+            onValueChange={(v) => { setGroup(v); play('swap') }}
+            highlightClassName="bg-[#ffd21f] text-[#0a2a6e]"
+            className={`font-display uppercase tracking-wide ${bg === 'white' ? 'bg-[#07225c]/10 text-[#07225c]' : 'bg-white/15 text-white'}`}
+            options={[
+              { value: 'all', label: 'Tất cả' },
+              ...stages.map((s) => ({ value: s.slug, label: `${s.number} · ${s.short}` })),
+              { value: 'videos', label: 'Video', icon: <PlayIcon className="h-3 w-3" /> },
+            ]}
+          />
         </div>
 
         {visible.map(({ stage, items }) => (

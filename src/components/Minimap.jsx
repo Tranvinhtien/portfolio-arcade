@@ -17,7 +17,7 @@ export default function Minimap() {
             aria-label={`Tới ${s.label}`}
             aria-current={on}
             onClick={() => { play('click'); goTo(s.id) }}
-            className="group relative grid h-4 w-4 place-items-center"
+            className="group relative grid h-6 w-6 place-items-center"
           >
             <span className={`block rounded-full border-2 transition-all ${on ? 'h-3.5 w-3.5 border-[#ffd21f] bg-[#ffd21f] shadow-[0_0_10px_#ffd21f]' : 'h-2.5 w-2.5 border-[var(--ink)] bg-transparent opacity-70 group-hover:opacity-100'}`} />
             <span className="pointer-events-none absolute right-6 whitespace-nowrap rounded bg-black/80 px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100">

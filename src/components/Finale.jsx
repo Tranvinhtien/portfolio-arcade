@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { contact } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 import { ArrowUpIcon, CheckIcon, ExternalIcon, FacebookIcon, LockIcon, MailIcon, MapPinIcon, PhoneIcon, SendIcon } from './Icons'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 
 function CopyBtn({ icon, label, value, onCopy }) {
   return (
@@ -92,14 +93,14 @@ function PrivateFeedbackForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Tên hoặc Công ty (không bắt buộc)"
-              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
+              className="w-full rounded-lg border border-white/30 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-100/80 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
             />
             <input
               type="text"
               value={replyTo}
               onChange={(e) => setReplyTo(e.target.value)}
               placeholder="Email / SĐT liên hệ lại (không bắt buộc)"
-              className="w-full rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
+              className="w-full rounded-lg border border-white/30 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-100/80 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
             />
           </div>
           <textarea
@@ -108,7 +109,7 @@ function PrivateFeedbackForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Nhập nhận xét, góp ý hoặc lời mời hợp tác của bạn..."
-            className="w-full resize-y rounded-lg border border-white/25 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-200/60 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
+            className="w-full resize-y rounded-lg border border-white/30 bg-white/10 px-3.5 py-2.5 text-base text-white placeholder:text-sky-100/80 focus:border-[#ffd21f] focus:outline-none sm:text-sm"
           />
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <p className="text-[11px] text-sky-200/80">Thông tin được gửi trực tiếp về email cá nhân, không hiển thị công khai.</p>
@@ -151,22 +152,14 @@ export default function Finale() {
       </ul>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <a
-          href={contact.behance}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => play('click')}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#ffd21f] px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-[#0a2a6e] shadow-[0_0_20px_rgba(255,210,31,.5)] transition hover:brightness-105"
-        >
-          Mở Behance <ExternalIcon className="h-4 w-4" />
-        </a>
-        <button
-          type="button"
-          onClick={() => { play('start'); scrollTop() }}
-          className="inline-flex items-center gap-2 rounded-lg border-2 border-white/50 px-6 py-3 font-display text-sm font-bold uppercase tracking-wider transition hover:bg-white/15"
-        >
-          <ArrowUpIcon className="h-4 w-4" /> Lên đầu trang
-        </button>
+        <GlassButton asChild size="lg" material="tinted" icon={<ExternalIcon className="h-4 w-4" />} className="bg-[#ffd21f] font-display text-sm font-bold uppercase tracking-wider text-[#0a2a6e]">
+          <a href={contact.behance} target="_blank" rel="noopener noreferrer" onClick={() => play('click')}>
+            Mở Behance
+          </a>
+        </GlassButton>
+        <GlassButton size="lg" material="clear" icon={<ArrowUpIcon className="h-4 w-4" />} iconPosition="start" onClick={() => { play('start'); scrollTop() }} className="font-display text-sm font-bold uppercase tracking-wider text-white">
+          Lên đầu trang
+        </GlassButton>
       </div>
 
       <PrivateFeedbackForm />

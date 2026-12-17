@@ -35,7 +35,7 @@ function Page() {
           <IntroStrip />
         </section>
 
-        <div id="showcase" data-tone={showcaseTone} className="relative isolate text-[var(--ink)]">
+        <div id="showcase" data-tone={showcaseTone} className="relative isolate -mt-[2px] text-[var(--ink)]">
           <Window src={assets.backgrounds.white} visible={bg === 'white'} />
           <Window src={assets.backgrounds.blue} visible={bg === 'blue'} />
           {stages.map((s, i) => (

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { brochures } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from '@/components/liquid-glass/glass-button-group'
 
 /**
  * Một cánh giấy 2 mặt (front = mặt trong hoặc mặt ngoài, back = mặt đối diện).
@@ -276,24 +278,19 @@ export default function BrochureViewer() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {!zoomed && (
-            <button type="button" onClick={cycleFold} className={btn(true)}>
+            <GlassButton size="md" material="tinted" onClick={cycleFold} className="bg-[#ffd21f] font-display text-xs font-bold uppercase tracking-wider text-[#0a2a6e]">
               {foldLabels[foldState]} → {foldLabels[(foldState + 1) % 3]}
-            </button>
+            </GlassButton>
           )}
-          <button
-            type="button"
-            onClick={() => { setFlipped((v) => !v); play('swap') }}
-            className={btn(flipped)}
-          >
-            ↻ Lật mặt ({flipped ? 'Mặt trong' : 'Mặt ngoài'})
-          </button>
-          <button
-            type="button"
-            onClick={() => { setZoomed((v) => !v); play('click') }}
-            className={btn(zoomed)}
-          >
-            {zoomed ? '← Quay lại 3D' : '🔍 Zoom đọc chữ'}
-          </button>
+          <GlassButtonGroup size="md" material="clear" aria-label="Điều khiển mặt và thu phóng Brochure" className="font-display text-xs font-semibold uppercase tracking-wider text-white">
+            <GlassButtonGroupItem onClick={() => { setFlipped((v) => !v); play('swap') }} className="px-4 text-xs font-semibold uppercase">
+              ↻ Lật mặt ({flipped ? 'Mặt trong' : 'Mặt ngoài'})
+            </GlassButtonGroupItem>
+            <GlassButtonGroupSeparator />
+            <GlassButtonGroupItem onClick={() => { setZoomed((v) => !v); play('click') }} className="px-4 text-xs font-semibold uppercase">
+              {zoomed ? '← Quay lại 3D' : 'Zoom đọc chữ'}
+            </GlassButtonGroupItem>
+          </GlassButtonGroup>
         </div>
       </div>
     </div>

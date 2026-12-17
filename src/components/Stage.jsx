@@ -56,7 +56,7 @@ export default function Stage({ stage, first }) {
   return (
     <section id={stage.slug} className="scroll-mt-16" aria-label={`Stage ${stage.number}: ${stage.title}`}>
       {stage.gif && (
-        <div className={`w-full ${first ? 'pt-0' : 'pt-4 sm:pt-8'}`}>
+        <div className={`w-full overflow-hidden ${first ? '-mt-[4px] pt-0' : 'pt-4 sm:pt-8'}`}>
           <img
             src={stage.gif}
             alt=""
@@ -65,7 +65,7 @@ export default function Stage({ stage, first }) {
             height="400"
             loading="lazy"
             decoding="async"
-            className={`block h-auto w-full object-cover ${first ? 'gif-blend-bottom' : 'gif-blend'}`}
+            className={`block h-auto w-full object-cover ${first ? '-mt-[4px] gif-blend-bottom' : 'gif-blend'}`}
           />
         </div>
       )}

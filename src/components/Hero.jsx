@@ -15,7 +15,7 @@ function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', debug })
       className={`group absolute rounded-xl outline-none transition hover:bg-[#ffd21f]/10 hover:shadow-[0_0_30px_rgba(255,210,31,.55)] focus-visible:bg-[#ffd21f]/10 ${debug ? 'border-2 border-red-500' : 'border-2 border-transparent hover:border-[#ffd21f]/80 focus-visible:border-[#ffd21f]'}`}
     >
       <span
-        className={`blink-soft pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#ffd21f]/70 bg-[#041a56]/90 px-2 py-0.5 font-display text-[8px] font-semibold tracking-wider text-[#ffd21f] shadow-lg sm:px-2.5 sm:py-1 sm:text-[11px] ${posCls}`}
+        className={`blink-soft pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#ffd21f]/70 bg-[#041a56]/90 px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-wider text-[#ffd21f] shadow-lg sm:px-3 sm:py-1 sm:text-xs ${posCls}`}
       >
         {chipMobile ? (
           <>

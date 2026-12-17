@@ -90,6 +90,28 @@ img {
   outline-offset: 2px;
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  [data-tone="dark"] {
+    --glass: #06226b;
+  }
+  [data-tone="light"] {
+    --glass: #ffffff;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  [data-tone="dark"] {
+    --line: rgba(255, 255, 255, 0.85);
+    --ink-soft: #ffffff;
+  }
+  [data-tone="light"] {
+    --line: rgba(7, 34, 92, 0.75);
+    --ink-soft: #07225c;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
