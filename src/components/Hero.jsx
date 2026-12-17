@@ -41,7 +41,7 @@ function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', isLogo =
       )}
 
       <span
-        className={`blink-soft pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0a3a9a]/90 px-3 py-1 font-display font-bold tracking-wider text-[#ffd21f] shadow-[0_0_16px_rgba(56,189,248,.45)] transition duration-300 group-hover:scale-110 group-hover:bg-[#0d47c8] group-hover:text-white group-hover:shadow-[0_0_24px_rgba(255,210,31,.85)] ${
+        className={`blink-soft pointer-events-auto cursor-pointer absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0a3a9a]/90 px-3 py-1 font-display font-bold tracking-wider text-[#ffd21f] shadow-[0_0_16px_rgba(56,189,248,.45)] transition duration-300 group-hover:scale-110 group-hover:bg-[#0d47c8] group-hover:text-white group-hover:shadow-[0_0_24px_rgba(255,210,31,.85)] ${
           isLogo ? 'text-[11px] sm:px-4 sm:py-1.5 sm:text-sm' : 'text-[10px] sm:px-3 sm:py-1 sm:text-xs'
         } ${posCls}`}
       >

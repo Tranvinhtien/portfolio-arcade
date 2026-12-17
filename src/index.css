@@ -79,6 +79,25 @@ img {
   animation: sheen-sweep 1.2s ease-out infinite;
 }
 
+@keyframes tool-pulse-gold {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 0 0 rgba(255, 210, 31, 0);
+  }
+  50% {
+    border-color: #ffd21f;
+    box-shadow: 0 0 18px rgba(255, 210, 31, 0.65);
+  }
+}
+.tool-hint {
+  animation: tool-pulse-gold 2s ease-in-out infinite;
+}
+
+.jiaboo-blue-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
 @keyframes blink-soft {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }

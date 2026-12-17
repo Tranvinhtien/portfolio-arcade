@@ -5,6 +5,7 @@ import { useUi } from '../context/UiContext'
 export default function IntroStrip() {
   const { goTo, play } = useUi()
   const [tool, setTool] = useState(null)
+  const [clickedOnce, setClickedOnce] = useState(false)
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-12 pt-4 text-[var(--ink)] sm:px-8 sm:pb-20 md:pt-10">
@@ -28,14 +29,25 @@ export default function IntroStrip() {
       <div className="mt-8 text-center sm:mt-10 md:text-left">
         <p className="font-display text-xs font-semibold uppercase tracking-[0.3em] text-sky-200">Phần mềm &amp; công cụ</p>
         <ul className="mt-3 flex flex-wrap justify-center gap-2 sm:gap-3 md:justify-start">
-          {tools.map((t) => (
+          {tools.map((t, idx) => (
             <li key={t.key}>
               <button
                 type="button"
                 aria-pressed={tool?.key === t.key}
                 aria-label={`${t.name}: ${t.role}`}
-                onClick={() => { play('click'); setTool(tool?.key === t.key ? null : t) }}
-                className={`grid h-13 w-13 place-items-center rounded-xl border-2 bg-white/10 transition hover:-translate-y-0.5 hover:bg-white/20 sm:h-16 sm:w-16 sm:rounded-2xl ${tool?.key === t.key ? 'border-[#ffd21f] shadow-[0_0_16px_rgba(255,210,31,.6)]' : 'border-white/30'}`}
+                style={!clickedOnce ? { animationDelay: `${idx * 0.22}s` } : undefined}
+                onClick={() => {
+                  setClickedOnce(true)
+                  play('click')
+                  setTool(tool?.key === t.key ? null : t)
+                }}
+                className={`grid h-13 w-13 cursor-pointer place-items-center rounded-xl border-2 bg-white/10 transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:bg-white/20 sm:h-16 sm:w-16 sm:rounded-2xl ${
+                  tool?.key === t.key
+                    ? 'border-[#ffd21f] shadow-[0_0_16px_rgba(255,210,31,.6)]'
+                    : !clickedOnce
+                      ? 'tool-hint border-white/30'
+                      : 'border-white/30'
+                }`}
               >
                 <img src={t.icon} alt={t.key} width="48" height="48" loading="lazy" className="h-9 w-9 object-contain sm:h-12 sm:w-12" />
               </button>

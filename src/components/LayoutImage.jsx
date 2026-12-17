@@ -11,6 +11,7 @@ export default function LayoutImage({ layout, alt, roundTop = false, roundBottom
     bg === 'blue' && !isFullBleed
       ? `${roundTop ? 'rounded-t-2xl sm:rounded-t-3xl' : ''} ${roundBottom ? 'rounded-b-2xl sm:rounded-b-3xl' : ''} overflow-hidden shadow-[0_16px_48px_rgba(2,12,45,0.4)]`
       : ''
+  const fullBleedBlue = bg === 'blue' && isFullBleed ? 'my-6 sm:my-10 jiaboo-blue-fade' : ''
   const img = (
     <img
       src={layout.image}
@@ -24,7 +25,7 @@ export default function LayoutImage({ layout, alt, roundTop = false, roundBottom
     />
   )
 
-  const wrapCls = isFullBleed ? 'w-full' : `mx-auto w-full max-w-[1400px] ${blueRound}`
+  const wrapCls = isFullBleed ? `w-full ${fullBleedBlue}` : `mx-auto w-full max-w-[1400px] ${blueRound}`
 
   if (!layout.hotspots.length || !originals.length) {
     return (
