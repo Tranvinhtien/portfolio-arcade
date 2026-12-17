@@ -49,9 +49,9 @@ export default function Hud() {
         <nav className="order-2 ml-auto flex items-center gap-2 md:order-3" aria-label="Điều khiển">
           <GlassButtonGroup
             size="sm"
-            material="clear"
+            material="tinted"
             aria-label="Điều khiển hiển thị"
-            className={`font-display text-[11px] font-semibold uppercase tracking-wide ${groupTone}`}
+            className="bg-[#0d47c8] font-display text-[11px] font-semibold uppercase tracking-wide text-white"
           >
             <GlassButtonGroupItem
               onClick={() => { setBg(bg === 'white' ? 'blue' : 'white'); play('swap') }}

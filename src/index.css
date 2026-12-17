@@ -70,6 +70,15 @@ img {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+@keyframes sheen-sweep {
+  0% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+}
+.sheen-bar {
+  animation: sheen-sweep 1.2s ease-out infinite;
+}
+
 @keyframes blink-soft {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }

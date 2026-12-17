@@ -1,7 +1,7 @@
 import { assets, heroHotspots } from '../data/portfolioData'
 import { useUi } from '../context/UiContext'
 
-function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', debug }) {
+function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', isLogo = false, debug }) {
   const posCls =
     chipPos === 'bottom'
       ? 'top-[calc(100%+2px)]'
@@ -12,10 +12,38 @@ function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', debug })
       onClick={onClick}
       aria-label={label}
       style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%` }}
-      className={`group absolute rounded-xl outline-none transition hover:bg-[#ffd21f]/10 hover:shadow-[0_0_30px_rgba(255,210,31,.55)] focus-visible:bg-[#ffd21f]/10 ${debug ? 'border-2 border-red-500' : 'border-2 border-transparent hover:border-[#ffd21f]/80 focus-visible:border-[#ffd21f]'}`}
+      className={`group absolute cursor-pointer rounded-xl outline-none transition ${
+        debug
+          ? 'border-2 border-red-500'
+          : isLogo
+            ? 'border-0'
+            : 'border-0 hover:scale-105'
+      }`}
     >
+      {/* Hiệu ứng phóng to + lóe sáng trực tiếp trên chữ PORTFOLIO (không đóng khung viền) */}
+      {isLogo && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-4 overflow-hidden opacity-0 transition duration-300 ease-out group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100"
+          style={{
+            WebkitMaskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 52%, transparent 100%)',
+            maskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 52%, transparent 100%)',
+          }}
+        >
+          <span
+            className="absolute inset-0"
+            style={{
+              background: 'radial-gradient(ellipse 52% 48% at 50% 50%, rgba(255,232,120,0.45) 0%, rgba(56,189,248,0.22) 55%, transparent 100%)',
+            }}
+          />
+          <span className="sheen-bar absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/75 to-transparent blur-sm" />
+        </span>
+      )}
+
       <span
-        className={`blink-soft pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#ffd21f]/70 bg-[#041a56]/90 px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-wider text-[#ffd21f] shadow-lg sm:px-3 sm:py-1 sm:text-xs ${posCls}`}
+        className={`blink-soft pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0a3a9a]/90 px-3 py-1 font-display font-bold tracking-wider text-[#ffd21f] shadow-[0_0_16px_rgba(56,189,248,.45)] transition duration-300 group-hover:scale-110 group-hover:bg-[#0d47c8] group-hover:text-white group-hover:shadow-[0_0_24px_rgba(255,210,31,.85)] ${
+          isLogo ? 'text-[11px] sm:px-4 sm:py-1.5 sm:text-sm' : 'text-[10px] sm:px-3 sm:py-1 sm:text-xs'
+        } ${posCls}`}
       >
         {chipMobile ? (
           <>
@@ -52,6 +80,7 @@ export default function Hero() {
           label="Mở Player Stats và Patch Notes"
           chip="✦ CLICK PORTFOLIO • PLAYER STATS"
           chipPos="bottom"
+          isLogo
           debug={debug}
           onClick={() => { play('open'); setStatsOpen(true) }}
         />

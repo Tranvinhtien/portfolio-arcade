@@ -3,9 +3,14 @@ import { useUi } from '../context/UiContext'
 const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug')
 
 /** Một ảnh dàn layout (liền mạch kiểu Behance) + hotspot mở file gốc. */
-export default function LayoutImage({ layout, alt }) {
-  const { openViewer, openBrochure } = useUi()
+export default function LayoutImage({ layout, alt, roundTop = false, roundBottom = false }) {
+  const { openViewer, openBrochure, bg } = useUi()
   const originals = layout.originals.map((o) => o.src)
+  const isFullBleed = layout.id === 'stage-05-L4'
+  const blueRound =
+    bg === 'blue' && !isFullBleed
+      ? `${roundTop ? 'rounded-t-2xl sm:rounded-t-3xl' : ''} ${roundBottom ? 'rounded-b-2xl sm:rounded-b-3xl' : ''} overflow-hidden shadow-[0_16px_48px_rgba(2,12,45,0.4)]`
+      : ''
   const img = (
     <img
       src={layout.image}
@@ -19,7 +24,7 @@ export default function LayoutImage({ layout, alt }) {
     />
   )
 
-  const wrapCls = layout.id === 'stage-05-L4' ? 'w-full' : 'mx-auto w-full max-w-[1400px]'
+  const wrapCls = isFullBleed ? 'w-full' : `mx-auto w-full max-w-[1400px] ${blueRound}`
 
   if (!layout.hotspots.length || !originals.length) {
     return (

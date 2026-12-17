@@ -282,7 +282,7 @@ export default function BrochureViewer() {
               {foldLabels[foldState]} → {foldLabels[(foldState + 1) % 3]}
             </GlassButton>
           )}
-          <GlassButtonGroup size="md" material="clear" aria-label="Điều khiển mặt và thu phóng Brochure" className="font-display text-xs font-semibold uppercase tracking-wider text-white">
+          <GlassButtonGroup size="md" material="tinted" aria-label="Điều khiển mặt và thu phóng Brochure" className="bg-[#0d47c8] font-display text-xs font-semibold uppercase tracking-wider text-white">
             <GlassButtonGroupItem onClick={() => { setFlipped((v) => !v); play('swap') }} className="px-4 text-xs font-semibold uppercase">
               ↻ Lật mặt ({flipped ? 'Mặt trong' : 'Mặt ngoài'})
             </GlassButtonGroupItem>

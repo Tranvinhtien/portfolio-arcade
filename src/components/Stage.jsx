@@ -71,12 +71,23 @@ export default function Stage({ stage, first }) {
       )}
       <Header stage={stage} isBlue={isBlue} />
       <div>
-        {stage.layouts.map((l, i) => (
-          <div key={l.id}>
-            {stage.bonus && stage.bonus.layout === i && <BonusHeader bonus={stage.bonus} />}
-            <LayoutImage layout={l} alt={`${stage.title} — layout ${i + 1}`} priority={first && i === 0} />
-          </div>
-        ))}
+        {stage.layouts.map((l, i) => {
+          const isBonus = Boolean(stage.bonus && stage.bonus.layout === i)
+          const nextIsFullOrBonus =
+            (stage.bonus && stage.bonus.layout === i + 1) || stage.layouts[i + 1]?.id === 'stage-05-L4'
+          const prevIsFull = stage.layouts[i - 1]?.id === 'stage-05-L4'
+          return (
+            <div key={l.id}>
+              {isBonus && <BonusHeader bonus={stage.bonus} />}
+              <LayoutImage
+                layout={l}
+                alt={`${stage.title} — layout ${i + 1}`}
+                roundTop={i === 0 || isBonus || prevIsFull}
+                roundBottom={i === stage.layouts.length - 1 || nextIsFullOrBonus}
+              />
+            </div>
+          )
+        })}
       </div>
       <div className="h-10 sm:h-20" />
     </section>
