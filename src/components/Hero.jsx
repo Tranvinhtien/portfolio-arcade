@@ -5,7 +5,7 @@ function Spot({ box, label, onClick, chip, chipMobile, chipPos = 'top', isLogo =
   const posCls =
     chipPos === 'bottom'
       ? 'top-[calc(100%+2px)]'
-      : 'top-[calc(100%+2px)] sm:top-auto sm:bottom-[calc(100%-2px)]'
+      : 'top-[calc(100%+4px)]'
   return (
     <button
       type="button"
