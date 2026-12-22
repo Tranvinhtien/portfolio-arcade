@@ -1,5 +1,5 @@
 // ============================================================================
-// Dữ liệu Portfolio — chỉnh nội dung & tọa độ hotspot tại đây.
+// Dữ liệu Portfolio - chỉnh nội dung & tọa độ hotspot tại đây.
 //
 // Hotspot: { x, y, w, h, original, label? }
 //   x, y, w, h  = vị trí & kích thước theo % của ảnh layout (gốc trên-trái)
@@ -10,19 +10,19 @@
 
 export const profile = {
   name: 'Trần Vĩnh Tiến',
-  tag: 'VT | TRAN VINH TIEN — PORTFOLIO 2024–2026',
+  tag: 'VT | TRAN VINH TIEN - PORTFOLIO 2024–2026',
   role: 'Graphic Designer',
   intro:
-    'Sở hữu gần 2 năm kinh nghiệm thực chiến tại cả môi trường Agency đa ngành và doanh nghiệp In-house, tôi là một Graphic Designer luôn đặt tư duy thẩm mỹ song hành cùng hiệu quả thương mại. Thế mạnh của tôi nằm ở khả năng triển khai đồng bộ hệ thống hình ảnh chiến dịch — từ nền tảng Digital đến các ấn phẩm In ấn – Sự kiện với tiêu chuẩn kỹ thuật khắt khe — và chủ động ứng dụng AI cùng quy trình tự động hóa để tối ưu tốc độ sản xuất mà vẫn đảm bảo độ chỉn chu cho từng điểm chạm thương hiệu.',
+    'Sở hữu gần 2 năm kinh nghiệm thực chiến tại cả môi trường Agency đa ngành và doanh nghiệp In-house, tôi là một Graphic Designer luôn đặt tư duy thẩm mỹ song hành cùng hiệu quả thương mại. Thế mạnh của tôi nằm ở khả năng triển khai đồng bộ hệ thống hình ảnh chiến dịch - từ nền tảng Digital đến các ấn phẩm In ấn - Sự kiện với tiêu chuẩn kỹ thuật khắt khe - và chủ động ứng dụng AI cùng quy trình tự động hóa để tối ưu tốc độ sản xuất mà vẫn đảm bảo độ chỉn chu cho từng điểm chạm thương hiệu.',
   stats: [
     { value: '~2 Năm', label: 'Agency & In-house' },
     { value: '5 Ngành', label: 'Giáo dục · Y khoa · Thể thao · FMCG · Beauty' },
     { value: 'AI + Adobe', label: 'Quy trình tối ưu sản xuất' },
   ],
   patchNotes: [
-    { version: 'v2026', text: 'In-house Education — Điểm 10+ / Bản Việt: hệ thống nhận diện chiến dịch, Digital Ecosystem & Print/Event.' },
-    { version: 'v2025', text: 'Agency đa ngành — Y khoa, Nha khoa, Thể thao, FMCG, Beauty: social, cover, ấn phẩm & key visual.' },
-    { version: 'v2024', text: 'Quy trình AI — ứng dụng AI và tự động hóa để tối ưu tốc độ sản xuất hình ảnh.' },
+    { version: 'v2026', text: 'In-house Education - Điểm 10+ / Bản Việt: hệ thống nhận diện chiến dịch, Digital Ecosystem & Print/Event.' },
+    { version: 'v2025', text: 'Agency đa ngành - Y khoa, Nha khoa, Thể thao, FMCG, Beauty: social, cover, ấn phẩm & key visual.' },
+    { version: 'v2024', text: 'Quy trình AI - ứng dụng AI và tự động hóa để tối ưu tốc độ sản xuất hình ảnh.' },
   ],
 }
 
@@ -78,7 +78,7 @@ export const stages = [
       "Danhlingo"
     ],
     subtitle: "Digital Ecosystem & Print/Event",
-    description: "2026 — In-house Graphic Designer. Concept, Visual Rollout & Pre-press cho hệ thống nhận diện chiến dịch tuyển sinh và sự kiện đào tạo.",
+    description: "2026 - In-house Graphic Designer. Concept, Visual Rollout & Pre-press cho hệ thống nhận diện chiến dịch tuyển sinh và sự kiện đào tạo.",
     problem: "Xây dựng ngôn ngữ thị giác đồng nhất cho các hoạt động tuyển sinh, khóa học và sự kiện ngoại khóa, vừa giữ được sự chuẩn mực giáo dục vừa mang nét hiện đại.",
     solution: "Phát triển hệ thống lưới bố cục linh hoạt và bảng màu nhận diện xuyên suốt từ mạng xã hội sang ấn phẩm in ấn khổ lớn tại sự kiện thực tế.",
     divider: "/assets/pages/divider-stage-01.webp",
@@ -90,6 +90,15 @@ export const stages = [
         image: "/assets/layouts/stage-01/layout-01.webp",
         width: 2400,
         height: 1350,
+        campaignIntro: {
+          badge: "/assets/layouts/stage-01/campaign-badge.webp",
+          badgeWidth: 1790,
+          badgeHeight: 331,
+          roleTitle: "2026 - In-house Graphic Designer",
+          roleSub: "Concept, Visual Rollout & Pre-press",
+          problem: "Xây dựng ngôn ngữ thị giác đồng nhất cho các hoạt động tuyển sinh, khóa học và sự kiện ngoại khóa, vừa giữ được sự chuẩn mực giáo dục vừa mang nét hiện đại.",
+          solution: "Phát triển hệ thống lưới bố cục linh hoạt và bảng màu nhận diện xuyên suốt từ mạng xã hội sang ấn phẩm in ấn khổ lớn tại sự kiện thực tế."
+        },
         hotspots: [
           { x: 49.5, y: 48.2, w: 23, h: 40.2, original: 0, label: "Khai giảng rộn ràng (Bộ 3 ảnh)" },
           { x: 73.6, y: 48.2, w: 23, h: 40.2, original: 1, label: "Tuyển sinh tháng 11 (Bộ 4 ảnh)" }
@@ -105,6 +114,7 @@ export const stages = [
         image: "/assets/layouts/stage-01/layout-02.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "DIGITAL ECOSYSTEM", x: 6.87, y: 11.94, darkColor: "#ffffff", lightColor: "#25306c" },
         hotspots: [
           { x: 4.4, y: 30, w: 22.7, h: 50, original: 0 },
           { x: 27.3, y: 30, w: 22.7, h: 50, original: 1 },
@@ -124,8 +134,17 @@ export const stages = [
         image: "/assets/layouts/stage-01/layout-03.webp",
         width: 2400,
         height: 1350,
-        hotspots: [],
-        originals: []
+        heading: { text: "PRINT & EVENT", x: 6.89, y: 8.2 },
+        hotspots: [
+          { x: 9, y: 37.5, w: 34.5, h: 55.5, original: 0, label: "Tờ rơi tuyển dụng Job Fair 2026 (2 mặt)" },
+          { x: 42, y: 8.5, w: 27.5, h: 83, original: 1, label: "Backdrop Job Fair 2026 - ĐH Sài Gòn" },
+          { x: 70, y: 12.5, w: 20.5, h: 84, original: 2, label: "Standee Job Fair 2026 - Bản Việt" }
+        ],
+        originals: [
+          { src: "/assets/originals/stage-01/03-01.webp", width: 1196, height: 1131 },
+          { src: "/assets/originals/stage-01/03-02.webp", width: 1075, height: 1622 },
+          { src: "/assets/originals/stage-01/03-03.webp", width: 745, height: 1648 }
+        ]
       },
       {
         id: "stage-01-L4",
@@ -133,8 +152,18 @@ export const stages = [
         image: "/assets/layouts/stage-01/layout-04.webp",
         width: 2400,
         height: 1350,
-        hotspots: [],
-        originals: []
+        hotspots: [
+          { x: 9.5, y: 14.5, w: 20.5, h: 81.5, original: 0, label: "Standee Lễ Khai Trương Cơ Sở 11" },
+          { x: 29, y: 5.5, w: 40.5, h: 85.5, original: 1, label: "Backdrop Lễ Khai Trương Cơ Sở 11 Điểm 10+" },
+          { x: 66, y: 11.5, w: 31, h: 55.5, original: 2, label: "Tờ rơi Ưu đãi Khai Trương Tháng 8/2026" },
+          { x: 64.8, y: 69, w: 27.5, h: 26.5, original: 3, label: "Voucher Check-in 100K Điểm 10+" }
+        ],
+        originals: [
+          { src: "/assets/originals/stage-01/04-01.webp", width: 723, height: 1599 },
+          { src: "/assets/originals/stage-01/04-02.webp", width: 1524, height: 1667 },
+          { src: "/assets/originals/stage-01/04-03.webp", width: 1103, height: 1086 },
+          { src: "/assets/originals/stage-01/04-04.webp", width: 923, height: 511 }
+        ]
       }
     ]
   },
@@ -150,7 +179,7 @@ export const stages = [
       "HT Ocean Group"
     ],
     subtitle: "Social Post, Key Visual & Print Collateral",
-    description: "Bộ social post, cover và ấn phẩm tuyển sinh cho các đơn vị giáo dục — đào tạo, tối ưu độ nhận diện thương hiệu và tỷ lệ chuyển đổi trên Facebook/Instagram.",
+    description: "Bộ social post, cover và ấn phẩm tuyển sinh cho các đơn vị giáo dục - đào tạo, tối ưu độ nhận diện thương hiệu và tỷ lệ chuyển đổi trên Facebook/Instagram.",
     divider: "/assets/pages/divider-stage-02.webp",
     gif: "/assets/gifs/stage-02.webp",
     layouts: [
@@ -160,6 +189,7 @@ export const stages = [
         image: "/assets/layouts/stage-02/layout-01.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "SOCIAL POST EDUCATION", x: 4.29, y: 8.33, darkColor: "#ffffff", lightColor: "#25306c" },
         hotspots: [
           { x: 4.5, y: 23, w: 43.2, h: 66.5, original: 0, label: "AAC 0% Lãi suất (Bộ 5 ảnh)" },
           { x: 52.5, y: 23, w: 43.2, h: 66.5, original: 1, label: "Đội ngũ giáo viên AAC (Bộ 5 ảnh)" }
@@ -175,6 +205,7 @@ export const stages = [
         image: "/assets/layouts/stage-02/layout-02.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "IELTS & LEARNING CAMPAIGNS", right: 3.5, y: 6.5 },
         hotspots: [
           { x: 4.5, y: 9.5, w: 45, h: 48, original: 0 },
           { x: 6, y: 60, w: 19.5, h: 35, original: 2 },
@@ -198,8 +229,17 @@ export const stages = [
         image: "/assets/layouts/stage-02/layout-03.webp",
         width: 2400,
         height: 1350,
-        hotspots: [],
-        originals: []
+        heading: { text: "ADMISSIONS / PRINT COLLATERAL", x: 3.78, y: 8.2 },
+        hotspots: [
+          { x: 22.5, y: 19.5, w: 16.5, h: 77, original: 0, label: "Standee Tư vấn Visa Du học & Du lịch - HT Ocean" },
+          { x: 41.2, y: 22.5, w: 17.6, h: 71.5, original: 1, label: "Standee Tuyển sinh Nghiệp vụ Hàng không - HT Ocean" },
+          { x: 61, y: 20.5, w: 17, h: 75.5, original: 2, label: "Standee Học sớm Đi làm sớm ĐH TUK Hàn Quốc - HT Ocean" }
+        ],
+        originals: [
+          { src: "/assets/originals/stage-02/03-01.webp", width: 710, height: 1894 },
+          { src: "/assets/originals/stage-02/03-02.webp", width: 753, height: 1722 },
+          { src: "/assets/originals/stage-02/03-03.webp", width: 745, height: 1838 }
+        ]
       }
     ]
   },
@@ -225,6 +265,7 @@ export const stages = [
         image: "/assets/layouts/stage-03/layout-01.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "MEDICAL INFORMATION DESIGN", x: 4.41, y: 8.33, darkColor: "#bef264", lightColor: "#5e9f3f" },
         hotspots: [
           { x: 47, y: 19, w: 15, h: 33, original: 0, brochure: "atropine", label: "Brochure Atropine 3D" },
           { x: 58, y: 52, w: 33, h: 43, original: 0, brochure: "atropine", label: "Brochure Atropine 3D" },
@@ -245,6 +286,7 @@ export const stages = [
         image: "/assets/layouts/stage-03/layout-02.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "DENTAL SOCIAL SERIES", x: 7.03, y: 12.0, darkColor: "#7dd3fc", lightColor: "#1b9aaa" },
         hotspots: [
           { x: 6.5, y: 34, w: 26.5, h: 48.5, original: 0 },
           { x: 38, y: 36, w: 26.5, h: 46, original: 1 },
@@ -295,6 +337,7 @@ export const stages = [
         image: "/assets/layouts/stage-04/layout-01.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "SPORT & COMMUNITY", x: 4.27, y: 6.55, darkColor: "#7dd3fc", lightColor: "#2b72b8" },
         hotspots: [
           { x: 57, y: 7, w: 40, h: 38, original: 0 },
           { x: 5, y: 49, w: 20.5, h: 38, original: 1 },
@@ -314,6 +357,7 @@ export const stages = [
         image: "/assets/layouts/stage-04/layout-02.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "SEASONAL & PERFORMANCE ADS", x: 6.29, y: 10.04, darkColor: "#7dd3fc", lightColor: "#3a84c5" },
         hotspots: [
           { x: 6, y: 29, w: 26, h: 45, original: 0 },
           { x: 37.5, y: 32, w: 25, h: 46, original: 1 },
@@ -358,7 +402,7 @@ export const stages = [
       "Jiaboo"
     ],
     subtitle: "FMCG, Beauty & Selected Commercial Works",
-    description: "Visual sản phẩm cho ngành FMCG, mỹ phẩm và mẹ & bé — từ post quảng cáo, cover fanpage đến cụm poster thương mại tuyển chọn.",
+    description: "Visual sản phẩm cho ngành FMCG, mỹ phẩm và mẹ & bé - từ post quảng cáo, cover fanpage đến cụm poster thương mại tuyển chọn.",
     bonus: {
       layout: 4,
       label: "BONUS STAGE",
@@ -374,6 +418,7 @@ export const stages = [
         image: "/assets/layouts/stage-05/layout-01.webp",
         width: 2400,
         height: 1350,
+        heading: { text: "BEAUTY / PRODUCT CAMPAIGNS", x: 5.12, y: 8.12, darkColor: "#fbcfe8", lightColor: "#df6b7d" },
         hotspots: [
           { x: 12.5, y: 32, w: 23.5, h: 43, original: 0 },
           { x: 40.5, y: 31, w: 24, h: 43, original: 1 },
@@ -392,9 +437,11 @@ export const stages = [
         width: 2400,
         height: 1350,
         hotspots: [
-          { x: 44.2, y: 7.5, w: 45.6, h: 81.5, original: 0, label: "NAS Flash Sale (Bộ 4 ảnh)" }
+          { x: 14, y: 12, w: 30, h: 78, original: 0, label: "Bộ 4 NAS - Từng bước chăm sóc đúng chất" },
+          { x: 44.2, y: 7.5, w: 45.6, h: 81.5, original: 1, label: "NAS Flash Sale (Bộ 4 ảnh)" }
         ],
         originals: [
+          { src: "/assets/originals/stage-05/02-00-bo4-nas.webp", width: 2000, height: 1500 },
           { src: "/assets/originals/stage-05/album-nas.webp", width: 2048, height: 2048 }
         ]
       },
@@ -404,6 +451,7 @@ export const stages = [
         image: "/assets/layouts/stage-05/layout-03.webp",
         width: 2261,
         height: 2400,
+        heading: { text: "PERSONAL & BABY CARE", right: 5.5, y: 4.5 },
         hotspots: [
           { x: 7, y: 4, w: 36, h: 35, original: 0, label: "Tamiqua Combo Phái Mạnh (Bộ 3 ảnh)" },
           { x: 53.5, y: 10, w: 40, h: 39, original: 1 },
@@ -495,7 +543,7 @@ export const brochures = {
   atropine: {
     id: 'atropine',
     short: 'Atropine',
-    title: 'Brochure Atropine — Gấp đôi (4 trang)',
+    title: 'Brochure Atropine - Gấp đôi (4 trang)',
     type: 'bifold',
     aspect: 2000 / 1318,
     outside: '/assets/originals/stage-03/01-02.webp',
@@ -504,7 +552,7 @@ export const brochures = {
   orthok: {
     id: 'orthok',
     short: 'Ortho-K',
-    title: 'Brochure Ortho-K — Gấp 4 zic-zac (8 trang)',
+    title: 'Brochure Ortho-K - Gấp 4 zic-zac (8 trang)',
     type: 'accordion4',
     aspect: 2000 / 656,
     outside: '/assets/originals/stage-03/01-03.webp',

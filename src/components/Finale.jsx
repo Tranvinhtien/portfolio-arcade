@@ -9,12 +9,13 @@ function CopyBtn({ icon, label, value, onCopy }) {
   return (
     <motion.button
       type="button"
-      whileHover={{ y: -2, scale: 1.015 }}
+      whileHover={{ y: -2, scale: 1.035 }}
       whileTap={{ scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}
       onClick={() => onCopy(value)}
-      className="group flex w-full cursor-pointer items-center gap-3.5 rounded-xl border-2 border-white/30 bg-white/10 px-4 py-3 text-left transition-colors hover:border-[#ffd21f] hover:bg-white/20"
+      className="flare-glow-card group relative flex w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-left hover:border-white/75 hover:bg-white/20"
     >
+      <span aria-hidden="true" className="sheen-bar pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-0 blur-sm transition-opacity group-hover:opacity-100" />
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#ffd21f] text-[#0a2a6e] shadow-sm">{icon}</span>
       <span className="min-w-0">
         <span className="block font-display text-[10px] font-semibold uppercase tracking-[0.25em] text-sky-200">{label}</span>
@@ -181,7 +182,7 @@ export default function Finale() {
 
       <PrivateFeedbackForm />
 
-      <p className="mt-12 text-xs text-sky-200/80">© 2026 Trần Vĩnh Tiến — Graphic Designer</p>
+      <p className="mt-12 text-xs text-sky-200/80">© 2026 Trần Vĩnh Tiến - Graphic Designer</p>
     </div>
   )
 }

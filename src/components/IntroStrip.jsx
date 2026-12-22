@@ -15,7 +15,6 @@ const itemVariants = {
 export default function IntroStrip() {
   const { goTo, play } = useUi()
   const [tool, setTool] = useState(null)
-  const [clickedOnce, setClickedOnce] = useState(false)
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-12 pt-4 text-[var(--ink)] sm:px-8 sm:pb-20 md:pt-10">
@@ -53,30 +52,27 @@ export default function IntroStrip() {
           viewport={{ once: true, amount: 0.3 }}
           className="mt-3 flex flex-wrap justify-center gap-2 sm:gap-3 md:justify-start"
         >
-          {tools.map((t, idx) => (
+          {tools.map((t) => (
             <motion.li key={t.key} variants={itemVariants}>
               <motion.button
                 type="button"
                 aria-pressed={tool?.key === t.key}
                 aria-label={`${t.name}: ${t.role}`}
-                whileHover={{ y: -3, scale: 1.06 }}
+                whileHover={{ y: -3, scale: 1.1 }}
                 whileTap={{ scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                style={!clickedOnce ? { animationDelay: `${idx * 0.22}s` } : undefined}
                 onClick={() => {
-                  setClickedOnce(true)
                   play('click')
                   setTool(tool?.key === t.key ? null : t)
                 }}
-                className={`grid h-13 w-13 cursor-pointer place-items-center rounded-xl border-2 bg-white/10 transition-colors hover:border-[#ffd21f] hover:bg-white/20 sm:h-16 sm:w-16 sm:rounded-2xl ${
+                className={`group relative grid h-13 w-13 cursor-pointer place-items-center overflow-hidden rounded-xl border bg-white/10 transition-all hover:border-white/75 hover:bg-white/20 hover:shadow-[0_0_22px_rgba(255,255,255,0.5),0_0_34px_rgba(56,189,248,0.42)] sm:h-16 sm:w-16 sm:rounded-2xl ${
                   tool?.key === t.key
-                    ? 'border-[#ffd21f] shadow-[0_0_16px_rgba(255,210,31,.6)]'
-                    : !clickedOnce
-                      ? 'tool-hint border-white/30'
-                      : 'border-white/30'
+                    ? 'scale-105 border-white/85 bg-white/25 shadow-[0_0_18px_rgba(255,255,255,0.45)]'
+                    : 'border-white/25'
                 }`}
               >
-                <img src={t.icon} alt={t.key} width="48" height="48" loading="lazy" className="h-9 w-9 object-contain sm:h-12 sm:w-12" />
+                <span aria-hidden="true" className="sheen-bar pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent blur-[2px]" />
+                <img src={t.icon} alt={t.key} width="48" height="48" loading="lazy" className="relative z-10 h-9 w-9 object-contain sm:h-12 sm:w-12" />
               </motion.button>
             </motion.li>
           ))}
@@ -91,7 +87,7 @@ export default function IntroStrip() {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
               >
-                <b className="font-display uppercase tracking-wide text-[#ffd21f]">{tool.key} · {tool.name}</b> — {tool.role}
+                <b className="font-display uppercase tracking-wide text-[#ffd21f]">{tool.key} · {tool.name}</b> - {tool.role}
               </motion.p>
             ) : (
               <motion.p
@@ -121,12 +117,13 @@ export default function IntroStrip() {
             <motion.li key={s.slug} variants={itemVariants}>
               <motion.button
                 type="button"
-                whileHover={{ y: -2, scale: 1.04 }}
+                whileHover={{ y: -2, scale: 1.07 }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                 onClick={() => { play('start'); goTo(s.slug) }}
-                className="group flex cursor-pointer items-center gap-1.5 rounded-lg border-2 border-white/35 bg-white/10 px-3 py-1.5 font-display font-semibold uppercase transition-colors hover:border-[#ffd21f] hover:bg-[#ffd21f] hover:text-[#0a2a6e] sm:gap-2 sm:py-2"
+                className="group relative flex cursor-pointer items-center gap-1.5 overflow-hidden rounded-lg border border-white/35 bg-white/10 px-3 py-1.5 font-display font-semibold uppercase transition-all hover:border-white/80 hover:bg-white/25 hover:text-white hover:shadow-[0_0_22px_rgba(255,255,255,0.5),0_0_34px_rgba(56,189,248,0.45)] sm:gap-2 sm:py-2"
               >
+                <span aria-hidden="true" className="sheen-bar pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent opacity-0 blur-[2px] transition-opacity group-hover:opacity-100" />
                 <span className="text-lg leading-none sm:text-xl">{s.number}</span>
                 <span className="text-[10px] tracking-wider sm:text-[11px]">{s.short}</span>
               </motion.button>

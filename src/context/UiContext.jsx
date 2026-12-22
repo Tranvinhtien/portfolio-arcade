@@ -14,7 +14,7 @@ export const useUi = () => useContext(Ctx)
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export function UiProvider({ children }) {
-  const [bg, setBg] = useState('white') // nền khu trưng bày: 'white' | 'blue'
+  const [bg, setBg] = useState('blue') // nền khu trưng bày mặc định: 'blue' (không cần shape trắng) | 'white'
   const [sfx, setSfx] = useState(() => localStorage.getItem('sfx') === 'on')
   const [hr, setHr] = useState(false)
   const [statsOpen, setStatsOpen] = useState(false)

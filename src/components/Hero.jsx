@@ -79,7 +79,7 @@ export default function Hero() {
       >
         <img
           src={assets.hero.cover}
-          alt="Portfolio 2024–2026 — Trần Vĩnh Tiến, Graphic Design (máy Arcade)"
+          alt="Portfolio 2024–2026 - Trần Vĩnh Tiến, Graphic Design (máy Arcade)"
           width="2000"
           height="1175"
           fetchPriority="high"
@@ -98,7 +98,7 @@ export default function Hero() {
         />
         <Spot
           box={heroHotspots.start}
-          label="Press Start — vào Stage 01"
+          label="Press Start - vào Stage 01"
           chip="▶ PRESS START"
           chipMobile="▶ START"
           debug={debug}

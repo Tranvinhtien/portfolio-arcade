@@ -34,7 +34,7 @@ function Page() {
   const { bg, showcaseTone } = useUi()
   return (
     <>
-      {/* Một lớp nền xanh cố định liền mạch cho toàn trang — không còn đường cắt clip-path giữa các section */}
+      {/* Một lớp nền xanh cố định liền mạch cho toàn trang - không còn đường cắt clip-path giữa các section */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-20 bg-cover bg-center"

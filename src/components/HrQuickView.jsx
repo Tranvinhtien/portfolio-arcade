@@ -56,7 +56,7 @@ export default function HrQuickView() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.3em] text-[var(--accent-ink)]">HR Quick View</p>
-            <h2 className="mt-2 font-display text-2xl font-bold uppercase leading-snug sm:text-4xl">Trần Vĩnh Tiến — Graphic Designer</h2>
+            <h2 className="mt-2 font-display text-2xl font-bold uppercase leading-snug sm:text-4xl">Trần Vĩnh Tiến - Graphic Designer</h2>
             <p className="mt-1.5 text-sm font-semibold text-[var(--ink-soft)]">Xem nhanh {totalCount} ấn phẩm &amp; video theo nhóm dự án. Bấm vào từng thẻ để xem toàn màn hình.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -106,7 +106,7 @@ export default function HrQuickView() {
           <section key={stage.slug} className="mt-10">
             <div className="mb-4 flex items-baseline justify-between border-b border-[var(--line)] pb-2">
               <h3 className="font-display text-sm font-bold uppercase tracking-widest sm:text-base">
-                Stage {stage.number} — {stage.title}
+                Stage {stage.number} - {stage.title}
               </h3>
               <span className="font-display text-xs uppercase tracking-wider text-[var(--ink-soft)]">
                 {items.length} ấn phẩm
@@ -125,11 +125,12 @@ export default function HrQuickView() {
                     key={src}
                     type="button"
                     onClick={() => (brochureId ? openBrochure(brochureId) : openViewer(flat, flat.indexOf(src)))}
-                    className={`group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border p-2 transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
+                    className={`flare-glow-card group relative flex aspect-[4/3] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border p-2 hover:-translate-y-1 hover:scale-[1.04] hover:border-white/75 ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/20 bg-[#041a56]/65'}`}
                   >
+                    <span aria-hidden="true" className="sheen-bar pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent opacity-0 blur-sm transition-opacity group-hover:opacity-100" />
                     <img
                       src={thumbOf(src)}
-                      alt={`Ấn phẩm — ${stage.title}`}
+                      alt={`Ấn phẩm - ${stage.title}`}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
@@ -151,7 +152,7 @@ export default function HrQuickView() {
             <section key={vg.id} className="mt-10">
               <div className="mb-4 flex items-baseline justify-between border-b border-[var(--line)] pb-2">
                 <h3 className="font-display text-sm font-bold uppercase tracking-widest sm:text-base">
-                  Video — {vg.brand}
+                  Video - {vg.brand}
                 </h3>
                 <span className="font-display text-xs uppercase tracking-wider text-[var(--ink-soft)]">
                   {vg.items.length} video
@@ -163,11 +164,11 @@ export default function HrQuickView() {
                     key={v.id}
                     type="button"
                     onClick={() => openViewer(allVideos, allVideos.indexOf(v.src))}
-                    className={`group overflow-hidden rounded-xl border text-left transition hover:-translate-y-0.5 hover:border-[#ffd21f] hover:shadow-[0_0_20px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/65'}`}
+                    className={`flare-glow-card group cursor-pointer overflow-hidden rounded-xl border text-left hover:-translate-y-1 hover:scale-[1.04] hover:border-white/75 ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/20 bg-[#041a56]/65'}`}
                   >
                     <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-black">
                       <img src={v.poster} alt={v.title} loading="lazy" decoding="async" className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]" />
-                      <span className="absolute grid h-10 w-10 place-items-center rounded-full border-2 border-[#ffd21f] bg-[#041a56]/85 text-[#ffd21f] shadow-[0_0_14px_rgba(255,210,31,.6)]">
+                      <span className="absolute grid h-10 w-10 place-items-center rounded-full border border-white/60 bg-[#041a56]/80 text-white shadow-md transition duration-300 group-hover:scale-110 group-hover:border-white group-hover:bg-[#0d47c8] group-hover:shadow-[0_0_18px_rgba(255,255,255,0.65)]">
                         <PlayIcon className="h-4 w-4 translate-x-0.5" />
                       </span>
                     </div>

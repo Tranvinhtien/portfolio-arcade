@@ -39,7 +39,7 @@ function Header({ stage, isBlue }) {
         <p className="text-sm font-semibold leading-relaxed text-[var(--ink-soft)] sm:text-base">{stage.description}</p>
       </div>
       {stage.problem && (
-        <div className="mt-6 grid gap-5 border-t border-[var(--line)] pt-5 sm:mt-8 sm:gap-6 sm:pt-6 md:grid-cols-2 md:gap-10">
+        <div className="mt-6 grid gap-5 border-t border-[var(--line)] pt-5 sm:mt-8 sm:gap-6 sm:pt-6 md:hidden">
           <div>
             <p className="font-display text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent-ink)]">Bài toán</p>
             <p className="mt-1.5 text-sm font-semibold leading-relaxed text-[var(--ink-soft)] sm:mt-2 sm:text-base">{stage.problem}</p>
@@ -82,8 +82,8 @@ export default function Stage({ stage, first }) {
             src={stage.gif}
             alt=""
             aria-hidden="true"
-            width="1280"
-            height="400"
+            width="1920"
+            height="600"
             loading="lazy"
             decoding="async"
             className="gif-blend block h-auto w-full object-cover"
@@ -94,18 +94,10 @@ export default function Stage({ stage, first }) {
       <div>
         {stage.layouts.map((l, i) => {
           const isBonus = Boolean(stage.bonus && stage.bonus.layout === i)
-          const nextIsFullOrBonus =
-            (stage.bonus && stage.bonus.layout === i + 1) || stage.layouts[i + 1]?.id === 'stage-05-L4'
-          const prevIsFull = stage.layouts[i - 1]?.id === 'stage-05-L4'
           return (
             <div key={l.id}>
               {isBonus && <BonusHeader bonus={stage.bonus} />}
-              <LayoutImage
-                layout={l}
-                alt={`${stage.title} — layout ${i + 1}`}
-                roundTop={i === 0 || isBonus || prevIsFull}
-                roundBottom={i === stage.layouts.length - 1 || nextIsFullOrBonus}
-              />
+              <LayoutImage layout={l} alt={`${stage.title} - layout ${i + 1}`} />
             </div>
           )
         })}

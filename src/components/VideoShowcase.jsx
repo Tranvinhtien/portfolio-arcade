@@ -55,13 +55,14 @@ export default function VideoShowcase() {
                 <motion.button
                   key={v.id}
                   variants={cardVariants}
-                  whileHover={{ y: -5, scale: 1.02 }}
+                  whileHover={{ y: -5, scale: 1.045 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                   type="button"
                   onClick={() => openViewer(allSrcs, allSrcs.indexOf(v.src))}
-                  className={`group cursor-pointer overflow-hidden rounded-xl border text-left transition-shadow hover:border-[#ffd21f] hover:shadow-[0_0_24px_rgba(255,210,31,.45)] ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/25 bg-[#041a56]/70'}`}
+                  className={`flare-glow-card group relative cursor-pointer overflow-hidden rounded-xl border text-left hover:border-white/75 ${bg === 'white' ? 'border-[var(--line)] bg-white/90 shadow-sm' : 'border-white/20 bg-[#041a56]/70'}`}
                 >
+                  <span aria-hidden="true" className="sheen-bar pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent opacity-0 blur-sm transition-opacity group-hover:opacity-100" />
                   <div className={`relative w-full overflow-hidden bg-black ${group.id === 'vin' ? 'aspect-video' : 'aspect-[9/16]'}`}>
                     <img
                       src={v.poster}
@@ -71,7 +72,7 @@ export default function VideoShowcase() {
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/5">
-                      <span className="grid h-12 w-12 place-items-center rounded-full border-2 border-[#ffd21f] bg-[#041a56]/85 text-[#ffd21f] shadow-[0_0_18px_rgba(255,210,31,.6)] transition group-hover:scale-110">
+                      <span className="grid h-12 w-12 place-items-center rounded-full border border-white/60 bg-[#041a56]/80 text-white shadow-md transition duration-300 group-hover:scale-110 group-hover:border-white group-hover:bg-[#0d47c8] group-hover:shadow-[0_0_22px_rgba(255,255,255,0.65)]">
                         <PlayIcon className="h-5 w-5 translate-x-0.5" />
                       </span>
                     </div>

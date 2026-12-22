@@ -30,7 +30,7 @@ export default function PlayerStatsModal() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Player Stats — Patch Notes 2024–2026"
+            aria-label="Player Stats - Patch Notes 2024–2026"
             initial={{ opacity: 0, y: 18, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}

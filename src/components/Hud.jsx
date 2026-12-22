@@ -34,7 +34,7 @@ export default function Hud() {
         >
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#ffd21f] font-display text-sm font-bold text-[#0a2a6e] shadow-[0_0_12px_rgba(255,210,31,.55)]">VT</span>
           <span className="font-display text-[11px] font-semibold uppercase leading-tight tracking-wide sm:text-xs">
-            <span className="hidden sm:inline">TRAN VINH TIEN — PORTFOLIO 2024–2026</span>
+            <span className="hidden sm:inline">TRAN VINH TIEN - PORTFOLIO 2024–2026</span>
             <span className="sm:hidden">TRAN VINH TIEN</span>
           </span>
         </button>
@@ -42,7 +42,7 @@ export default function Hud() {
         <div className="order-3 w-full md:order-2 md:mx-auto md:w-auto md:min-w-[240px] md:max-w-md md:flex-1">
           <div className="mb-0.5 flex items-center justify-between font-display text-[11px] font-semibold uppercase tracking-widest">
             <span>{label}</span>
-            <span className="tabular-nums">{hr ? '—' : `${pct}%`}</span>
+            <span className="tabular-nums">{hr ? '-' : `${pct}%`}</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full border border-[var(--line)] bg-[var(--ink)]/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Tiến độ cuộn">
             <motion.div
