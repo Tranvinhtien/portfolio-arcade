@@ -104,8 +104,8 @@ export const stages = [
           { x: 73.6, y: 48.2, w: 23, h: 40.2, original: 1, label: "Tuyển sinh tháng 11 (Bộ 4 ảnh)" }
         ],
         originals: [
-          { src: "/assets/originals/stage-01/album-01.webp", width: 2048, height: 2048 },
-          { src: "/assets/originals/stage-01/album-02.webp", width: 2048, height: 2048 }
+          { src: "/assets/originals/stage-01/album-01.webp", width: 1827, height: 1827 },
+          { src: "/assets/originals/stage-01/album-02.webp", width: 1827, height: 1827 }
         ]
       },
       {
@@ -126,6 +126,12 @@ export const stages = [
           { src: "/assets/originals/stage-01/02-02.webp", width: 819, height: 1024 },
           { src: "/assets/originals/stage-01/02-03.webp", width: 819, height: 1024 },
           { src: "/assets/originals/stage-01/02-04.webp", width: 819, height: 1024 }
+        ],
+        gifs: [
+          { src: "/assets/gifs/digital-ecosystem/01-2k12-thi-9-len-10.webp", label: "2K12 Thi 9 lên 10 (GIF)" },
+          { src: "/assets/gifs/digital-ecosystem/02-ctkm-t1-goute.webp", label: "CTKM T1 - Goute (GIF)" },
+          { src: "/assets/gifs/digital-ecosystem/03-he-ban-tru.webp", label: "Hè bán trú (GIF)" },
+          { src: "/assets/gifs/digital-ecosystem/04-hoc-online.webp", label: "Học online (GIF)" }
         ]
       },
       {

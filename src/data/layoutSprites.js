@@ -287,7 +287,8 @@ export const layoutSprites = {
       "z": 1,
       "hitPoly": "polygon(94.9% 96.7%, 0.0% 98.6%, 4.3% 0.0%, 86.6% 4.0%)",
       "original": 0,
-      "label": "Standee Tư vấn Visa Du học & Du lịch - HT Ocean"
+      "label": "Standee Tư vấn Visa Du học & Du lịch - HT Ocean",
+      "groundShadow": { "rotate": -5, "offsetY": -1.6, "scaleX": 1.08 }
     },
     {
       "src": "/assets/sprites/stage-02/stage-02-L3-p01.webp",
@@ -300,7 +301,8 @@ export const layoutSprites = {
       "z": 2,
       "hitPoly": "polygon(99.8% 99.6%, 0.0% 99.5%, 2.6% 0.0%, 96.9% 0.0%)",
       "original": 1,
-      "label": "Standee Tuyển sinh Nghiệp vụ Hàng không - HT Ocean"
+      "label": "Standee Tuyển sinh Nghiệp vụ Hàng không - HT Ocean",
+      "groundShadow": { "rotate": 0, "offsetY": -0.6, "scaleX": 1.04 }
     },
     {
       "src": "/assets/sprites/stage-02/stage-02-L3-p02.webp",
@@ -313,7 +315,8 @@ export const layoutSprites = {
       "z": 3,
       "hitPoly": "polygon(98.1% 99.2%, 0.0% 96.7%, 10.1% 3.1%, 96.1% 0.0%)",
       "original": 2,
-      "label": "Standee Học sớm Đi làm sớm ĐH TUK Hàn Quốc - HT Ocean"
+      "label": "Standee Học sớm Đi làm sớm ĐH TUK Hàn Quốc - HT Ocean",
+      "groundShadow": { "rotate": 5, "offsetY": -1.6, "scaleX": 1.08 }
     }
   ],
   "stage-03-L1": [
